@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin-access
+Disallow: /notifications
+Disallow: /profile
+Disallow: /reset-password
+
+Sitemap: https://sollvara.netlify.app/sitemap.xml
