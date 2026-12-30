@@ -100,6 +100,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await loadProfile(session?.user.id)
   }, [loadProfile, session?.user.id])
 
+  // Account type is presentation data only. Payment authorization is enforced
+  // by PostgreSQL RLS and server-side payment RPCs using order parties.
   const setAccountType = useCallback(async (accountType: AccountType) => {
     const { error } = await supabase.auth.updateUser({ data: { account_type: accountType } })
     return { error: error?.message ?? null }
