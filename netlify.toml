@@ -2,6 +2,10 @@
   command = "npm run build"
   publish = "dist"
 
+[build.environment]
+  VITE_SUPABASE_URL = "https://xjzpvenblocixkdrgmts.supabase.co"
+  VITE_SUPABASE_PUBLISHABLE_KEY = "sb_publishable_UT-Qg6CFiQN0BI-Zaor4OA_4BCYHIVi"
+
 [[redirects]]
   from = "/sitemap.xml"
   to = "/sitemap.xml"

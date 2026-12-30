@@ -6,14 +6,16 @@ const today = new Date().toISOString().slice(0, 10)
 
 function loadProductionEnv() {
   const env = {}
-  try {
-    const text = readFileSync(resolve('.env.production'), 'utf8')
-    for (const line of text.split(/\r?\n/)) {
-      const match = line.match(/^([A-Z_][A-Z0-9_]*)=(.*)$/)
-      if (match) env[match[1]] = match[2].replace(/^['"]|['"]$/g, '')
+  for (const file of ['.env.production', '.env.prod']) {
+    try {
+      const text = readFileSync(resolve(file), 'utf8')
+      for (const line of text.split(/\r?\n/)) {
+        const match = line.match(/^([A-Z_][A-Z0-9_]*)=(.*)$/)
+        if (match) env[match[1]] = match[2].replace(/^['"]|['"]$/g, '')
+      }
+    } catch {
+      // Netlify build environment may provide variables without a local env file.
     }
-  } catch {
-    // Netlify build environment may provide variables without .env.production.
   }
   return env
 }
