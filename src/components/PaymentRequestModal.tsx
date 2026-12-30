@@ -5,24 +5,28 @@ import { supabase } from '../lib/supabase'
 import type { PublicProfile } from '../lib/types'
 import { Alert, Avatar } from './ui'
 
-async function sha256(file: File): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', await file.arrayBuffer())
-  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, '0')).join('')
-}
-
 export default function PaymentRequestModal({
   orderId,
   payee,
   onClose,
+  resubmitRequestId,
+  initialAmount,
+  initialNote,
+  initialExternalReference,
 }: {
   orderId: string
   payee: PublicProfile | null
   onClose: () => void
+  resubmitRequestId?: string
+  initialAmount?: number
+  initialNote?: string
+  initialExternalReference?: string
 }) {
   const { t } = useI18n()
   const { user } = useAuth()
-  const [amount, setAmount] = useState('')
-  const [note, setNote] = useState('')
+  const [amount, setAmount] = useState(initialAmount ? String(initialAmount) : '')
+  const [note, setNote] = useState(initialNote ?? '')
+  const [externalReference, setExternalReference] = useState(initialExternalReference ?? '')
   const [file, setFile] = useState<File | null>(null)
   const [preview, setPreview] = useState('')
   const [busy, setBusy] = useState(false)
@@ -52,11 +56,24 @@ export default function PaymentRequestModal({
     setBusy(true)
     setError(null)
     try {
-      const { data: requestId, error: requestError } = await supabase.rpc('create_payment_request', {
+      const invoice = await supabase.rpc('set_payment_invoice', {
         p_order_id: orderId,
         p_amount: value,
-        p_note: note.trim(),
       })
+      if (invoice.error) throw new Error(invoice.error.message)
+      const { data: requestId, error: requestError } = resubmitRequestId
+        ? await supabase.rpc('resubmit_rejected_payment', {
+            p_request_id: resubmitRequestId,
+            p_amount: value,
+            p_note: note.trim(),
+            p_external_reference: externalReference.trim(),
+          })
+        : await supabase.rpc('create_payment_request', {
+            p_order_id: orderId,
+            p_amount: value,
+            p_note: note.trim(),
+            p_external_reference: externalReference.trim(),
+          })
       if (requestError || !requestId) throw new Error(requestError?.message ?? 'payment_request_failed')
 
       const extension = file.type === 'image/png' ? 'png' : file.type === 'image/webp' ? 'webp' : 'jpg'
@@ -67,13 +84,13 @@ export default function PaymentRequestModal({
       })
       if (upload.error) throw new Error(upload.error.message)
 
-      const hash = await sha256(file)
-      const receipt = await supabase.rpc('register_payment_receipt', {
-        p_request_id: requestId,
-        p_storage_path: receiptPath,
-        p_mime_type: file.type,
-        p_size_bytes: file.size,
-        p_sha256: hash,
+      const receipt = await supabase.functions.invoke('payment-receipt-register', {
+        body: {
+          requestId,
+          storagePath: receiptPath,
+          mimeType: file.type,
+          sizeBytes: file.size,
+        },
       })
       if (receipt.error) throw new Error(receipt.error.message)
       setSuccess(true)
@@ -112,6 +129,9 @@ export default function PaymentRequestModal({
         <form className="payment-modal-form" onSubmit={submit}>
           <label>{t('payments.amount')}
             <div className="amount-input"><input type="number" min="1" step="1" value={amount} onChange={(e) => setAmount(e.target.value)} required /><span>UZS</span></div>
+          </label>
+          <label>{t('payments.externalReference')}
+            <input value={externalReference} onChange={(e) => setExternalReference(e.target.value)} maxLength={120} placeholder={t('payments.externalReferencePlaceholder')} />
           </label>
           <label>{t('payments.note')}
             <textarea value={note} onChange={(e) => setNote(e.target.value)} maxLength={500} rows={3} placeholder={t('payments.notePlaceholder')} />

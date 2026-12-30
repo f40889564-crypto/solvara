@@ -11,6 +11,7 @@ import type {
   PublicProfile,
 } from '../lib/types'
 import { Alert, Avatar, Badge, EmptyState, PageHead, Spinner } from '../components/ui'
+import PaymentRequestModal from '../components/PaymentRequestModal'
 
 export default function Payments() {
   const { t } = useI18n()
@@ -21,6 +22,9 @@ export default function Payments() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState<string | null>(null)
+  const [reuploadRequest, setReuploadRequest] = useState<PaymentRequest | null>(null)
+  const [search, setSearch] = useState('')
+  const [statusFilter, setStatusFilter] = useState<'all' | 'pending' | 'verified' | 'rejected'>('all')
 
   const load = useCallback(async () => {
     if (!user) return
@@ -53,7 +57,7 @@ export default function Payments() {
     }
 
     const [receipts, commissions, verifications] = await Promise.all([
-      rows.length ? supabase.from('payment_receipts').select('*').in('payment_request_id', rows.map((r) => r.id)) : Promise.resolve({ data: [] }),
+      rows.length ? supabase.from('payment_receipts').select('*').eq('is_active', true).in('payment_request_id', rows.map((r) => r.id)) : Promise.resolve({ data: [] }),
       rows.length ? supabase.from('payment_commissions').select('*').in('payment_request_id', rows.map((r) => r.id)) : Promise.resolve({ data: [] }),
       rows.length ? supabase.from('payment_verifications').select('*').in('payment_request_id', rows.map((r) => r.id)) : Promise.resolve({ data: [] }),
     ])
@@ -105,8 +109,44 @@ export default function Payments() {
     }
   }, [load, user])
 
+  useEffect(() => {
+    if (!user) return
+    const channel = supabase
+      .channel(`payment-status:${user.id}`)
+      .on(
+        'postgres_changes',
+        { event: 'UPDATE', schema: 'public', table: 'payment_requests' },
+        (payload) => {
+          const updated = payload.new as PaymentRequest
+          if (updated.payer_id === user.id || updated.payee_id === user.id) {
+            setRequests((prev) => prev.map((r) => r.id === updated.id ? { ...r, ...updated } : r))
+            void load()
+          }
+        },
+      )
+      .subscribe()
+    return () => {
+      void supabase.removeChannel(channel)
+    }
+  }, [load, user])
+
+  async function dispute(request: PaymentRequest) {
+    const reason = window.prompt(t('payments.disputePrompt'))
+    if (!reason || reason.trim().length < 10) return setError(t('payments.disputeShort'))
+    const { error: err } = await supabase.rpc('submit_payment_dispute', {
+      p_request_id: request.id,
+      p_reason: reason.trim(),
+    })
+    if (err) return setError(err.message)
+    setSuccess(t('payments.disputeSubmitted'))
+  }
+
   const statusTone = (status: PaymentRequest['status']) =>
     status === 'verified' ? 'green' : status === 'rejected' ? 'red' : 'amber'
+  const gross = requests.reduce((sum, r) => sum + Number(r.amount), 0)
+  const verified = requests.filter((r) => r.status === 'verified')
+  const developerTotal = verified.reduce((sum, r) => sum + Number(r.commission?.developer_amount ?? 0), 0)
+  const commissionTotal = verified.reduce((sum, r) => sum + Number(r.commission?.commission_amount ?? 0), 0)
 
   return (
     <div className="container section stack-lg">
@@ -116,11 +156,38 @@ export default function Payments() {
       />
       {error && <Alert>{error}</Alert>}
       {success && <Alert kind="success">{success}</Alert>}
+      <div className="payment-stats">
+        <article className="card stat"><strong>{requests.length}</strong><span className="muted">{t('payments.totalRequests')}</span></article>
+        <article className="card stat"><strong>{verified.length}</strong><span className="muted">{t('payments.verifiedCount')}</span></article>
+        <article className="card stat"><strong>{gross.toLocaleString()} UZS</strong><span className="muted">{t('payments.totalSubmitted')}</span></article>
+        {accountType === 'developer' && (
+          <>
+            <article className="card stat"><strong>{developerTotal.toLocaleString()} UZS</strong><span className="muted">{t('payments.earnings')}</span></article>
+            <article className="card stat"><strong>{commissionTotal.toLocaleString()} UZS</strong><span className="muted">{t('payments.commissionTotal')}</span></article>
+          </>
+        )}
+      </div>
+      <div className="payment-toolbar">
+        <input type="search" value={search} onChange={(e) => setSearch(e.target.value)} placeholder={t('payments.search')} />
+        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value as typeof statusFilter)}>
+          <option value="all">{t('adminPayments.all')}</option>
+          <option value="pending">{t('payments.status.pending')}</option>
+          <option value="verified">{t('payments.status.verified')}</option>
+          <option value="rejected">{t('payments.status.rejected')}</option>
+        </select>
+      </div>
       {loading ? <Spinner /> : requests.length === 0 ? (
         <EmptyState title={t('payments.empty')} />
       ) : (
         <section className="payment-request-grid">
-          {requests.map((request) => {
+          {requests
+            .filter((request) => statusFilter === 'all' || request.status === statusFilter)
+            .filter((request) => {
+              const person = profileMap[accountType === 'developer' ? request.payer_id : request.payee_id]
+              const haystack = `${request.note ?? ''} ${request.external_reference ?? ''} ${person?.full_name ?? ''} ${person?.username ?? ''} ${request.amount}`.toLowerCase()
+              return haystack.includes(search.toLowerCase())
+            })
+            .map((request) => {
             const otherId = accountType === 'developer' ? request.payer_id : request.payee_id
             const other = profileMap[otherId]
             const receiptUrl = request.receipt ? receiptUrls[request.receipt.id] : undefined
@@ -144,6 +211,7 @@ export default function Payments() {
                   )}
                 </div>
                 {request.note && <p className="muted">{request.note}</p>}
+                {request.external_reference && <p className="muted small">{t('payments.externalReference')}: {request.external_reference}</p>}
                 {receiptUrl && (
                   <a href={receiptUrl} target="_blank" rel="noreferrer" className="payment-receipt">
                     <img src={receiptUrl} alt={t('payments.receiptPreview')} />
@@ -154,10 +222,27 @@ export default function Payments() {
                   <span>{new Date(request.created_at).toLocaleString()}</span>
                   {request.verification?.reason && <p className="payment-rejection">{request.verification.reason}</p>}
                 </div>
+                {request.status === 'rejected' && accountType !== 'developer' && (
+                  <button className="btn btn-primary btn-sm" onClick={() => setReuploadRequest(request)}>{t('payments.resubmit')}</button>
+                )}
+                {request.status !== 'pending' && accountType !== 'developer' && (
+                  <button className="btn btn-ghost btn-sm" onClick={() => void dispute(request)}>{t('payments.dispute')}</button>
+                )}
               </article>
             )
           })}
         </section>
+      )}
+      {reuploadRequest && (
+        <PaymentRequestModal
+          orderId={reuploadRequest.order_id}
+          payee={profileMap[reuploadRequest.payee_id] ?? null}
+          resubmitRequestId={reuploadRequest.id}
+          initialAmount={Number(reuploadRequest.amount)}
+          initialNote={reuploadRequest.note}
+          initialExternalReference={reuploadRequest.external_reference ?? ''}
+          onClose={() => { setReuploadRequest(null); void load() }}
+        />
       )}
     </div>
   )

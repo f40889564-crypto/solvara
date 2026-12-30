@@ -31,7 +31,13 @@ export interface PaymentRequest {
   payer_account_type: AccountType
   amount: number
   note: string
+  external_reference: string | null
   status: PaymentRequestStatus
+  suspicious: boolean
+  suspicious_reason: string | null
+  disputed_at: string | null
+  dispute_reason: string | null
+  reuploaded_at: string | null
   created_at: string
   updated_at: string
   order?: { id: string; title: string } | null
@@ -50,6 +56,10 @@ export interface PaymentReceipt {
   size_bytes: number
   sha256: string
   uploaded_by: string
+  receipt_version: number
+  is_active: boolean
+  replaced_at: string | null
+  replaced_by: string | null
   created_at: string
   updated_at: string
 }
@@ -72,6 +82,17 @@ export interface PaymentNotification {
   title: string
   body: string
   read_at: string | null
+  created_at: string
+}
+
+export interface PaymentAuditLog {
+  id: string
+  payment_request_id: string
+  actor_id: string
+  action: string
+  old_status: PaymentRequestStatus | null
+  new_status: PaymentRequestStatus | null
+  metadata: Record<string, string | number | boolean | null>
   created_at: string
 }
 

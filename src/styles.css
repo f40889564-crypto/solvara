@@ -885,6 +885,24 @@ textarea {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.85rem;
 }
+.payment-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.payment-stats .stat {
+  display: grid;
+  gap: 0.15rem;
+}
+.payment-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 220px;
+  gap: 0.65rem;
+}
+.payment-toolbar select,
+.payment-toolbar input {
+  min-width: 0;
+}
 .payment-request-card {
   display: grid;
   gap: 0.75rem;
@@ -960,6 +978,49 @@ textarea {
   display: block;
   margin-top: 0.25rem;
   line-height: 1.25;
+}
+.admin-payment-toolbar {
+  display: grid;
+  grid-template-columns: 1fr 180px auto;
+  gap: 0.65rem;
+  align-items: center;
+}
+.admin-payment-stats {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.admin-payment-chart {
+  display: grid;
+  gap: 0.75rem;
+}
+.payment-chart-bars {
+  display: grid;
+  gap: 0.55rem;
+}
+.payment-chart-row {
+  display: grid;
+  grid-template-columns: 95px 1fr 30px;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.82rem;
+}
+.payment-chart-track {
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #e5edf8;
+}
+.payment-chart-fill {
+  height: 100%;
+  min-width: 4px;
+  border-radius: inherit;
+  background: var(--blue-500);
+  transition: width 0.25s ease;
+}
+.payment-chart-fill.verified {
+  background: var(--green);
+}
+.payment-chart-fill.rejected {
+  background: var(--red);
 }
 .compact-tabs {
   margin: 0;
@@ -1368,6 +1429,16 @@ td select {
   .dashboard-shortcuts,
   .chat-shell,
   .payment-request-grid {
+    grid-template-columns: 1fr;
+  }
+  .payment-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .payment-toolbar {
+    grid-template-columns: 1fr;
+  }
+  .admin-payment-toolbar,
+  .admin-payment-stats {
     grid-template-columns: 1fr;
   }
   .chat-shell {

@@ -72,13 +72,18 @@ export function Layout() {
       return
     }
     let active = true
-    supabase
-      .from('notifications')
-      .select('id', { count: 'exact', head: true })
-      .is('read_at', null)
-      .then(({ count }) => {
-        if (active) setUnread(count ?? 0)
-      })
+    void Promise.all([
+      supabase
+        .from('notifications')
+        .select('id', { count: 'exact', head: true })
+        .is('read_at', null),
+      supabase
+        .from('payment_notifications')
+        .select('id', { count: 'exact', head: true })
+        .is('read_at', null),
+    ]).then(([base, payments]) => {
+      if (active) setUnread((base.count ?? 0) + (payments.count ?? 0))
+    })
     const channel = supabase
       .channel(`notifications-count:${user.id}`)
       .on(
@@ -104,9 +109,20 @@ export function Layout() {
         },
       )
     void channel.subscribe()
+    const paymentChannel = supabase
+      .channel(`payment-notifications-count:${user.id}`)
+      .on(
+        'postgres_changes',
+        { event: 'INSERT', schema: 'public', table: 'payment_notifications', filter: `user_id=eq.${user.id}` },
+        () => {
+          if (active) setUnread((c) => c + 1)
+        },
+      )
+    void paymentChannel.subscribe()
     return () => {
       active = false
       void supabase.removeChannel(channel)
+      void supabase.removeChannel(paymentChannel)
     }
   }, [user])
 
