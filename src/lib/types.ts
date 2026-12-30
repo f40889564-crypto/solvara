@@ -41,6 +41,70 @@ export interface DemoDeveloperCard {
   created_at: string
   updated_at: string
 }
+
+export type PaymentRequestStatus = 'pending' | 'verified' | 'rejected'
+
+export interface PaymentRequest {
+  id: string
+  order_id: string
+  payer_id: string
+  payee_id: string
+  payer_account_type: AccountType
+  amount: number
+  note: string
+  status: PaymentRequestStatus
+  created_at: string
+  updated_at: string
+  order?: { id: string; title: string } | null
+  payer?: PublicProfile | null
+  payee?: PublicProfile | null
+  receipt?: PaymentReceipt | null
+  commission?: PaymentCommission | null
+  verification?: PaymentVerification | null
+}
+
+export interface PaymentReceipt {
+  id: string
+  payment_request_id: string
+  storage_path: string
+  mime_type: string
+  size_bytes: number
+  sha256: string
+  uploaded_by: string
+  created_at: string
+  updated_at: string
+}
+
+export interface PaymentVerification {
+  id: string
+  payment_request_id: string
+  admin_id: string
+  result: 'verified' | 'rejected'
+  reason: string | null
+  verified_at: string
+  created_at: string
+}
+
+export interface PaymentNotification {
+  id: string
+  user_id: string
+  payment_request_id: string
+  type: 'payment_pending' | 'payment_verified' | 'payment_rejected'
+  title: string
+  body: string
+  read_at: string | null
+  created_at: string
+}
+
+export interface PaymentCommission {
+  id: string
+  payment_request_id: string
+  gross_amount: number
+  commission_amount: number
+  developer_amount: number
+  currency: 'UZS'
+  created_at: string
+}
 export type Role = 'user' | 'moderator' | 'admin'
 export type ProblemStatus = 'open' | 'in_progress' | 'solved' | 'archived' | 'hidden'
 export type ProjectStatus = 'planning' | 'active' | 'testing' | 'completed' | 'launched' | 'archived'

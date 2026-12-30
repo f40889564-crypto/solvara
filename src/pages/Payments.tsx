@@ -2,23 +2,23 @@ import { useCallback, useEffect, useState, type FormEvent } from 'react'
 import { useAuth } from '../lib/auth'
 import { useI18n } from '../lib/i18n'
 import { supabase } from '../lib/supabase'
-import type { DemoPayment, DemoDeveloperCard } from '../lib/types'
-import { Alert, Badge, EmptyState, PageHead, Spinner } from '../components/ui'
-
-interface PayableOrder {
-  id: string
-  title: string
-  developer_id: string | null
-  status: string
-}
+import type {
+  DemoDeveloperCard,
+  PaymentCommission,
+  PaymentNotification,
+  PaymentReceipt,
+  PaymentRequest,
+  PaymentVerification,
+  PublicProfile,
+} from '../lib/types'
+import { Alert, Avatar, Badge, EmptyState, PageHead, Spinner } from '../components/ui'
 
 export default function Payments() {
   const { t } = useI18n()
   const { user, accountType } = useAuth()
-  const [orders, setOrders] = useState<PayableOrder[]>([])
-  const [payments, setPayments] = useState<DemoPayment[]>([])
-  const [orderId, setOrderId] = useState('')
-  const [amount, setAmount] = useState('')
+  const [requests, setRequests] = useState<PaymentRequest[]>([])
+  const [profileMap, setProfileMap] = useState<Record<string, PublicProfile>>({})
+  const [receiptUrls, setReceiptUrls] = useState<Record<string, string>>({})
   const [loading, setLoading] = useState(true)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -32,55 +32,86 @@ export default function Payments() {
     if (!user) return
     setLoading(true)
     setError(null)
-    const [orderRes, paymentRes, cardRes] = await Promise.all([
-      supabase.from('orders').select('id,title,developer_id,status').eq('buyer_id', user.id).in('status', ['accepted', 'in_progress', 'completed']),
-      supabase.from('demo_payments').select('*').or(`payer_id.eq.${user.id},payee_id.eq.${user.id}`).order('created_at', { ascending: false }),
+    const requestQuery = supabase
+      .from('payment_requests')
+      .select('*')
+      .order('created_at', { ascending: false })
+    const [requestRes, cardRes] = await Promise.all([
+      accountType === 'developer'
+        ? requestQuery.eq('payee_id', user.id)
+        : requestQuery.eq('payer_id', user.id),
       supabase.from('demo_developer_cards').select('*').eq('user_id', user.id).maybeSingle(),
     ])
-    setOrders(((orderRes.data as PayableOrder[] | null) ?? []).filter((o) => !!o.developer_id))
-    setPayments((paymentRes.data as DemoPayment[] | null) ?? [])
+    if (requestRes.error) setError(requestRes.error.message)
+    const rows = (requestRes.data as PaymentRequest[] | null) ?? []
+    setRequests(rows)
     setDeveloperCard((cardRes.data as DemoDeveloperCard | null) ?? null)
-    setOrderId((current) => current || ((orderRes.data as PayableOrder[] | null) ?? []).find((o) => o.developer_id)?.id || '')
+
+    const ids = [...new Set(rows.flatMap((r) => [r.payer_id, r.payee_id]))]
+    if (ids.length > 0) {
+      const profiles = await supabase
+        .from('profiles')
+        .select('id,username,full_name,bio,skills,country')
+        .in('id', ids)
+      setProfileMap(
+        Object.fromEntries(
+          ((profiles.data as PublicProfile[] | null) ?? []).map((p) => [p.id, p]),
+        ),
+      )
+    }
+
+    const [receipts, commissions, verifications] = await Promise.all([
+      rows.length ? supabase.from('payment_receipts').select('*').in('payment_request_id', rows.map((r) => r.id)) : Promise.resolve({ data: [] }),
+      rows.length ? supabase.from('payment_commissions').select('*').in('payment_request_id', rows.map((r) => r.id)) : Promise.resolve({ data: [] }),
+      rows.length ? supabase.from('payment_verifications').select('*').in('payment_request_id', rows.map((r) => r.id)) : Promise.resolve({ data: [] }),
+    ])
+    const receiptRows = (receipts.data as PaymentReceipt[] | null) ?? []
+    const commissionRows = (commissions.data as PaymentCommission[] | null) ?? []
+    const verificationRows = (verifications.data as PaymentVerification[] | null) ?? []
+    setRequests((prev) =>
+      prev.map((r) => ({
+        ...r,
+        receipt: receiptRows.find((x) => x.payment_request_id === r.id),
+        commission: commissionRows.find((x) => x.payment_request_id === r.id),
+        verification: verificationRows.find((x) => x.payment_request_id === r.id),
+      })),
+    )
+    const urls: Record<string, string> = {}
+    await Promise.all(receiptRows.map(async (receipt) => {
+      const signed = await supabase.storage.from('payment_receipts').createSignedUrl(receipt.storage_path, 3600)
+      if (signed.data?.signedUrl) urls[receipt.id] = signed.data.signedUrl
+    }))
+    setReceiptUrls(urls)
     setLoading(false)
-  }, [user])
+  }, [accountType, user])
 
   useEffect(() => {
     void load()
   }, [load])
 
-  async function pay(e: FormEvent) {
-    e.preventDefault()
-    if (!user || !orderId) return
-    const value = Number(amount)
-    if (!Number.isFinite(value) || value <= 0) return setError(t('payments.invalidAmount'))
-    const order = orders.find((o) => o.id === orderId)
-    if (!order?.developer_id) return setError(t('payments.noDeveloper'))
-    setBusy(true)
-    setError(null)
-    setSuccess(null)
-    const { error: err } = await supabase.from('demo_payments').insert({
-      order_id: order.id,
-      payer_id: user.id,
-      payee_id: order.developer_id,
-      amount: value,
-      currency: 'UZS',
-      status: 'demo_pending',
-    })
-    setBusy(false)
-    if (err) return setError(err.message)
-    setAmount('')
-    setSuccess(t('payments.demoCreated'))
-    await load()
-  }
-
-  async function confirm(id: string) {
-    setBusy(true)
-    const { error: err } = await supabase.from('demo_payments').update({ status: 'demo_paid' }).eq('id', id).eq('payer_id', user?.id)
-    setBusy(false)
-    if (err) return setError(err.message)
-    setSuccess(t('payments.demoPaid'))
-    await load()
-  }
+  useEffect(() => {
+    if (!user) return
+    const channel = supabase
+      .channel(`payment-notifications:${user.id}`)
+      .on(
+        'postgres_changes',
+        {
+          event: 'INSERT',
+          schema: 'public',
+          table: 'payment_notifications',
+          filter: `user_id=eq.${user.id}`,
+        },
+        (payload) => {
+          const n = payload.new as PaymentNotification
+          setSuccess(n.body)
+          void load()
+        },
+      )
+      .subscribe()
+    return () => {
+      void supabase.removeChannel(channel)
+    }
+  }, [load, user])
 
   async function saveCard(e: FormEvent) {
     e.preventDefault()
@@ -108,12 +139,18 @@ export default function Payments() {
     await load()
   }
 
-  if (accountType === 'developer') {
-    return (
-      <div className="container section stack-lg">
-        <PageHead title={t('payments.developerTitle')} subtitle={t('payments.developerSubtitle')} />
-        {error && <Alert>{error}</Alert>}
-        {success && <Alert kind="success">{success}</Alert>}
+  const statusTone = (status: PaymentRequest['status']) =>
+    status === 'verified' ? 'green' : status === 'rejected' ? 'red' : 'amber'
+
+  return (
+    <div className="container section stack-lg">
+      <PageHead
+        title={accountType === 'developer' ? t('payments.developerTitle') : t('payments.title')}
+        subtitle={accountType === 'developer' ? t('payments.developerSubtitle') : t('payments.subtitle')}
+      />
+      {error && <Alert>{error}</Alert>}
+      {success && <Alert kind="success">{success}</Alert>}
+      {accountType === 'developer' && (
         <form className="card payment-form" onSubmit={saveCard}>
           <h2>{t('payments.cardTitle')}</h2>
           <p className="muted">{t('payments.cardSecureHint')}</p>
@@ -123,33 +160,50 @@ export default function Payments() {
           <label>{t('payments.cardExpiry')}<input value={cardExpiry} onChange={(e) => setCardExpiry(e.target.value)} placeholder="MM/YY" maxLength={5} required /></label>
           <button className="btn btn-primary" disabled={busy}>{busy ? t('common.loading') : t('payments.saveCard')}</button>
         </form>
-        {loading ? <Spinner /> : payments.length === 0 ? <EmptyState title={t('payments.empty')} /> : (
-          <section className="payment-list">{payments.map((p) => <article key={p.id} className="card payment-card"><div><strong>{p.amount.toLocaleString()} UZS</strong><small className="muted">{p.status}</small></div><Badge tone={p.status === 'demo_paid' ? 'green' : 'amber'}>{t(`payments.status.${p.status}`)}</Badge></article>)}</section>
-        )}
-      </div>
-    )
-  }
-
-  return (
-    <div className="container section stack-lg">
-      <PageHead title={t('payments.title')} subtitle={t('payments.subtitle')} />
-      <div className="payment-demo-banner"><strong>{t('payments.demoBanner')}</strong><p>{t('payments.demoBannerText')}</p></div>
-      {error && <Alert>{error}</Alert>}
-      {success && <Alert kind="success">{success}</Alert>}
-      {accountType === 'organization' || accountType === 'buyer' ? (
-        <form className="card payment-form" onSubmit={pay}>
-          <h2>{t('payments.create')}</h2>
-          <label>{t('payments.order')}<select value={orderId} onChange={(e) => setOrderId(e.target.value)} required><option value="">{t('payments.selectOrder')}</option>{orders.map((o) => <option key={o.id} value={o.id}>{o.title}</option>)}</select></label>
-          <label>{t('payments.amount')}<input type="number" min="1" step="1" value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="100000" required /></label>
-          <button className="btn btn-primary" disabled={busy || loading || !orderId}>{busy ? t('common.loading') : t('payments.createDemo')}</button>
-        </form>
-      ) : null}
-      <section className="stack">
-        <h2>{t('payments.history')}</h2>
-        {loading ? <Spinner /> : payments.length === 0 ? <EmptyState title={t('payments.empty')} /> : (
-          <div className="payment-list">{payments.map((p) => <article key={p.id} className="card payment-card"><div><strong>{p.amount.toLocaleString()} UZS</strong><small className="muted">{new Date(p.created_at).toLocaleDateString()}</small></div><Badge tone={p.status === 'demo_paid' ? 'green' : p.status === 'demo_cancelled' ? 'gray' : 'amber'}>{t(`payments.status.${p.status}`)}</Badge>{p.status === 'demo_pending' && p.payer_id === user?.id && <button className="btn btn-primary btn-sm" disabled={busy} onClick={() => void confirm(p.id)}>{t('payments.confirmDemo')}</button>}</article>)}</div>
-        )}
-      </section>
+      )}
+      {loading ? <Spinner /> : requests.length === 0 ? (
+        <EmptyState title={t('payments.empty')} />
+      ) : (
+        <section className="payment-request-grid">
+          {requests.map((request) => {
+            const otherId = accountType === 'developer' ? request.payer_id : request.payee_id
+            const other = profileMap[otherId]
+            const receiptUrl = request.receipt ? receiptUrls[request.receipt.id] : undefined
+            return (
+              <article key={request.id} className="card payment-request-card">
+                <div className="payment-request-head">
+                  <Avatar name={other?.full_name} username={other?.username} size={44} />
+                  <div>
+                    <strong>{other?.full_name || other?.username || t('chat.unknown')}</strong>
+                    <small className="muted">{request.payer_account_type === 'organization' ? t('payments.organization') : t('payments.user')}</small>
+                  </div>
+                  <Badge tone={statusTone(request.status)}>{t(`payments.status.${request.status}`)}</Badge>
+                </div>
+                <div className="payment-request-money">
+                  <div><span>{t('payments.gross')}</span><strong>{Number(request.amount).toLocaleString()} UZS</strong></div>
+                  {request.commission && (
+                    <>
+                      <div><span>{t('payments.commission')}</span><strong>{Number(request.commission.commission_amount).toLocaleString()} UZS</strong></div>
+                      <div className="developer-share"><span>{t('payments.developerShare')}</span><strong>{Number(request.commission.developer_amount).toLocaleString()} UZS</strong></div>
+                    </>
+                  )}
+                </div>
+                {request.note && <p className="muted">{request.note}</p>}
+                {receiptUrl && (
+                  <a href={receiptUrl} target="_blank" rel="noreferrer" className="payment-receipt">
+                    <img src={receiptUrl} alt={t('payments.receiptPreview')} />
+                    <span>{t('payments.openReceipt')}</span>
+                  </a>
+                )}
+                <div className="payment-request-meta">
+                  <span>{new Date(request.created_at).toLocaleString()}</span>
+                  {request.verification?.reason && <p className="payment-rejection">{request.verification.reason}</p>}
+                </div>
+              </article>
+            )
+          })}
+        </section>
+      )}
     </div>
   )
 }

@@ -8,8 +8,9 @@ import { errorKey } from '../lib/util'
 import type { AuditLog, Evidence, EvidenceStatus, Problem, Profile, Project, ProjectStatus, Report, ReportStatus } from '../lib/types'
 import { Alert, Badge, PageHead, Spinner } from '../components/ui'
 import { evidenceTone, openEvidenceFile } from '../components/project/ProofTab'
+import AdminPayments from './AdminPayments'
 
-type Tab = 'overview' | 'users' | 'problems' | 'projects' | 'reports' | 'evidence' | 'categories' | 'security' | 'audit'
+type Tab = 'overview' | 'users' | 'problems' | 'projects' | 'reports' | 'evidence' | 'payments' | 'categories' | 'security' | 'audit'
 
 function useNotice() {
   const { t } = useI18n()
@@ -683,6 +684,7 @@ export default function Admin() {
     { key: 'overview' },
     { key: 'reports' },
     { key: 'evidence' },
+    { key: 'payments', adminOnly: true },
     { key: 'problems' },
     { key: 'projects' },
     { key: 'users' },
@@ -708,6 +710,7 @@ export default function Admin() {
       {tab === 'projects' && <Projects />}
       {tab === 'reports' && <Reports />}
       {tab === 'evidence' && <EvidenceReview />}
+      {tab === 'payments' && isAdmin && <AdminPayments />}
       {tab === 'categories' && isAdmin && <Categories />}
       {tab === 'security' && isAdmin && <Security />}
       {tab === 'audit' && isAdmin && <Audit />}

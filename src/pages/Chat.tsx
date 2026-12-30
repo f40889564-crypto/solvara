@@ -4,6 +4,7 @@ import { useI18n } from '../lib/i18n'
 import { supabase } from '../lib/supabase'
 import type { ChatMessage, Conversation } from '../lib/types'
 import { Alert, Avatar, EmptyState, PageHead, Spinner } from '../components/ui'
+import PaymentRequestModal from '../components/PaymentRequestModal'
 
 export default function Chat() {
   const { t, formatDate } = useI18n()
@@ -15,6 +16,7 @@ export default function Chat() {
   const [loading, setLoading] = useState(true)
   const [sending, setSending] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [paymentOpen, setPaymentOpen] = useState(false)
   const endRef = useRef<HTMLDivElement>(null)
 
   const loadConversations = useCallback(async () => {
@@ -124,6 +126,11 @@ export default function Chat() {
                 <small className="muted">{active?.order?.title}</small>
               </div>
               <span className="badge badge-blue">{accountType === 'developer' ? t('chat.developer') : t('chat.customer')}</span>
+              {accountType !== 'developer' && active?.order && (
+                <button type="button" className="btn btn-primary btn-sm" onClick={() => setPaymentOpen(true)}>
+                  {t('payments.sendPayment')}
+                </button>
+              )}
             </header>
             <div className="chat-messages">
               {messages.length === 0 && <EmptyState title={t('chat.noMessages')} />}
@@ -141,6 +148,13 @@ export default function Chat() {
             </form>
           </section>
         </div>
+      )}
+      {paymentOpen && active?.order && (
+        <PaymentRequestModal
+          orderId={active.order_id}
+          payee={active.developer ?? null}
+          onClose={() => setPaymentOpen(false)}
+        />
       )}
     </div>
   )

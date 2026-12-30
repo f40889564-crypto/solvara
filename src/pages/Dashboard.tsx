@@ -74,11 +74,7 @@ export default function Dashboard() {
     if (!user) return
     setBusy(true)
     setError(null)
-    const { error: err } = await supabase
-      .from('orders')
-      .update({ developer_id: user.id, status: 'accepted' })
-      .eq('id', id)
-      .eq('status', 'open')
+    const { error: err } = await supabase.rpc('accept_order', { p_order_id: id })
     setBusy(false)
     if (err) return setError(err.message)
     const order = orders.find((o) => o.id === id)
