@@ -95,20 +95,6 @@
         "launch": { "title": "Ishga tushirish", "text": "Tugallangan loyihani natijasi va tasdiqlangan dalillari bilan hamma ko‘rishi uchun e’lon qiling." }
       }
     },
-    "demo": {
-      "kicker": "AMALDA KO‘RING",
-      "title": "Butun yo‘l bir daqiqada",
-      "subtitle": "Muammo qanday qilib ishga tushirilgan loyihaga aylanishining qisqa animatsion namoyishi.",
-      "note": "Jarayonning namunaviy matnlar bilan tasviri, haqiqiy ma’lumot emas.",
-      "videoTitle": "Videoni tomosha qiling",
-      "scenes": {
-        "radar": { "label": "Radar", "heading": "Odamlar real muammolarni ulashadi va ovoz beradi", "a": "Talabalar uchun tinch o‘qish joyi yo‘q", "b": "Maktab yaqinidagi xavfli o‘tish joyi", "c": "Mahalliy bozorlarda oziq-ovqat isrofi" },
-        "ai": { "label": "AI Architect", "heading": "AI muammoni variantlarga aylantiradi", "a": "Mahalla o‘quv markazi", "b": "Ko‘chma kutubxona nuqtalari", "c": "Maktabda uzaytirilgan soatlar", "text": "Yo‘l xaritasi: sinov → tekshiruv → o‘lchash → kengaytirish" },
-        "team": { "label": "Jamoa", "heading": "To‘g‘ri odamlar so‘rov orqali qo‘shiladi", "a": "Dizayner", "b": "Dasturchi", "c": "O‘qituvchi", "text": "So‘rovlarni loyiha rahbari tasdiqlaydi." },
-        "proof": { "label": "Isbot", "heading": "Dalil tekshiriladi, soxtalashtirilmaydi", "a": "sinov-surati.jpg", "b": "Tekshiruvni kutmoqda", "c": "Tasdiqlandi", "text": "Dalilni faqat tekshiruvchi tasdiqlangan deb belgilay oladi." },
-        "launch": { "label": "Ishga tushirish", "heading": "Tugallangan loyihalar natijasi bilan e’lon qilinadi", "a": "Natija: o‘quv markazi ochildi", "b": "Dalil faqat tekshiruvchilar tasdiqlagandagina tasdiqlangan deb ko‘rsatiladi", "text": "Mehmonlar nimaga erishilganini va nima tasdiqlanganini ko‘radi." }
-      }
-    },
     "modules": { "kicker": "MODULLAR", "open": "Ochish" },
     "why": {
       "kicker": "NEGA Sollvara",
@@ -231,7 +217,7 @@
     "chooseRoleText": "Eski hisobingiz uchun panel rolini tanlang.",
     "chooseRoleButton": "Rolni saqlash",
     "shortcutChat": "Dasturchi yoki mijoz bilan chat",
-    "shortcutPayments": "Demo to‘lov va tarix",
+    "shortcutPayments": "To‘lovlar va tarix",
     "buyer": { "title": "Buyurtmachi paneli", "subtitle": "Buyurtma yarating va holatini kuzating.", "createTitle": "Yangi buyurtma", "orderTitle": "Buyurtma nomi", "orderDescription": "Nima kerakligini batafsil yozing", "createButton": "Buyurtma yaratish", "myOrders": "Mening buyurtmalarim", "noOrders": "Hali buyurtma yo‘q." },
     "developer": { "title": "Dasturchi paneli", "subtitle": "Ochiq buyurtmalarni ko‘ring va qabul qiling.", "openOrders": "Ochiq buyurtmalar", "noOrders": "Hozir ochiq buyurtma yo‘q.", "accept": "Buyurtmani qabul qilish" },
     "organization": { "title": "Tashkilot paneli", "subtitle": "Tashkilot yaratish va boshqarish.", "text": "Tashkilot sahifasiga o‘tib yangi tashkilot yarating yoki mavjud tashkilotlarni boshqaring.", "manage": "Tashkilotlarni boshqarish", "create": "Yangi tashkilot yaratish" },
@@ -252,33 +238,16 @@
   },
   "payments": {
     "title": "To‘lovlar",
-    "subtitle": "Buyurtma va demo to‘lovlar tarixi.",
+    "subtitle": "Buyurtma va admin tomonidan tekshirilgan to‘lovlar tarixi.",
     "developerTitle": "Dasturchi to‘lovlari",
-    "developerSubtitle": "Mijozlardan kelgan demo to‘lovlarni ko‘ring.",
-    "demoBanner": "Demo rejim",
-    "demoBannerText": "Haqiqiy pul o‘tkazilmaydi. Keyinroq avtomatik to‘lov va foiz sozlanadi.",
-    "create": "Demo to‘lov yaratish",
+    "developerSubtitle": "Mijozlardan kelgan to‘lov so‘rovlarini ko‘ring.",
     "order": "Buyurtma",
     "selectOrder": "Buyurtmani tanlang",
     "amount": "Summa (UZS)",
-    "createDemo": "Demo to‘lov yaratish",
-    "confirmDemo": "Demo to‘lovni tasdiqlash",
     "history": "To‘lovlar tarixi",
     "empty": "To‘lovlar yo‘q",
     "invalidAmount": "Summani to‘g‘ri kiriting.",
     "noDeveloper": "Bu buyurtmada dasturchi yo‘q.",
-    "demoCreated": "Demo to‘lov yaratildi.",
-    "demoPaid": "Demo to‘lov tasdiqlandi.",
-    "cardTitle": "Demo karta",
-    "cardSecureHint": "Faqat oxirgi 4 raqam va amal qilish muddati saqlanadi. CVV yoki to‘liq karta raqami saqlanmaydi.",
-    "cardHolder": "Karta egasi",
-    "cardNumber": "Karta raqami",
-    "cardExpiry": "Amal qilish muddati",
-    "saveCard": "Demo kartani saqlash",
-    "cardSaved": "Demo karta ma’lumotlari saqlandi.",
-    "cardSavedMask": "Saqlangan karta: •••• •••• •••• {last4}, amal qiladi: {expiry}",
-    "cardNumberInvalid": "Karta raqamini to‘g‘ri kiriting.",
-    "cardExpiryInvalid": "Muddati MM/YY ko‘rinishida bo‘lsin.",
     "sendPayment": "Pul yuborish",
     "sendTo": "Dasturchiga yuborish",
     "note": "To‘lov izohi",
@@ -304,10 +273,7 @@
     "status": {
       "pending": "Tekshirilmoqda",
       "verified": "Tasdiqlangan",
-      "rejected": "Rad etilgan",
-      "demo_pending": "Demo kutilmoqda",
-      "demo_paid": "Demo to‘landi",
-      "demo_cancelled": "Demo bekor qilindi"
+      "rejected": "Rad etilgan"
     }
   },
   "adminPayments": {

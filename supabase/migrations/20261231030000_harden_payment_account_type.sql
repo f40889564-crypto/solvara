@@ -93,3 +93,6 @@ $$;
 
 revoke all on function public.create_payment_request(uuid, numeric, text) from public;
 grant execute on function public.create_payment_request(uuid, numeric, text) to authenticated;
+
+drop table if exists public.demo_payments cascade;
+drop table if exists public.demo_developer_cards cascade;

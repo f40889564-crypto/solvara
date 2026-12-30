@@ -3,7 +3,6 @@ import { useI18n } from '../lib/i18n'
 import { useAuth } from '../lib/auth'
 import { NetworkCanvas } from '../components/NetworkCanvas'
 import { Hero3D } from '../components/Hero3D'
-import { DemoReel } from '../components/DemoReel'
 import { Reveal, Tilt } from '../components/fx'
 import './landing.css'
 
@@ -39,21 +38,6 @@ const WHO = [
   { key: 'innovators', icon: '💡' },
 ] as const
 const FAQ = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6'] as const
-
-// Optional real video: set VITE_DEMO_VIDEO_URL (a YouTube link) in .env. Nothing is shown when it is not set.
-function youtubeEmbed(raw: string | undefined): string | null {
-  if (!raw) return null
-  try {
-    const u = new URL(raw)
-    let id = ''
-    if (u.hostname === 'youtu.be') id = u.pathname.slice(1)
-    else if (u.hostname.endsWith('youtube.com')) id = u.searchParams.get('v') ?? u.pathname.split('/').filter(Boolean).pop() ?? ''
-    return /^[\w-]{11}$/.test(id) ? `https://www.youtube-nocookie.com/embed/${id}` : null
-  } catch {
-    return null
-  }
-}
-const VIDEO = youtubeEmbed(import.meta.env.VITE_DEMO_VIDEO_URL as string | undefined)
 
 export default function Landing() {
   const { t } = useI18n()
@@ -165,35 +149,6 @@ export default function Landing() {
             </li>
           ))}
         </ol>
-      </section>
-
-      {/* DEMO */}
-      <section className="hsec dark">
-        <div className="container">
-          <Reveal>
-            <p className="kicker center light">{t('home.demo.kicker')}</p>
-            <h2 className="hsec-title light">{t('home.demo.title')}</h2>
-            <p className="lead center narrow-lead light">{t('home.demo.subtitle')}</p>
-          </Reveal>
-          <Reveal delay={120}>
-            <DemoReel />
-          </Reveal>
-          {VIDEO && (
-            <Reveal delay={160}>
-              <h3 className="video-title">{t('home.demo.videoTitle')}</h3>
-              <div className="video-frame">
-                <iframe
-                  src={VIDEO}
-                  title={t('home.demo.videoTitle')}
-                  loading="lazy"
-                  allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen"
-                  referrerPolicy="strict-origin-when-cross-origin"
-                  allowFullScreen
-                />
-              </div>
-            </Reveal>
-          )}
-        </div>
       </section>
 
       {/* MODULES */}

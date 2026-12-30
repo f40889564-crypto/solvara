@@ -95,20 +95,6 @@
         "launch": { "title": "Launch", "text": "Publish the finished project with its outcome and its verified evidence for everyone to see." }
       }
     },
-    "demo": {
-      "kicker": "SEE IT IN ACTION",
-      "title": "The whole journey in one minute",
-      "subtitle": "A short animated walkthrough of how a problem becomes a launched project.",
-      "note": "Illustration of the flow with example text, not real data.",
-      "videoTitle": "Watch the video",
-      "scenes": {
-        "radar": { "label": "Radar", "heading": "People share and vote on real problems", "a": "No quiet study spaces for students", "b": "Unsafe crossing near the school", "c": "Food waste in local markets" },
-        "ai": { "label": "AI Architect", "heading": "AI turns the problem into options", "a": "Community study hub", "b": "Mobile library points", "c": "Extended school hours", "text": "Roadmap: pilot → test → measure → scale" },
-        "team": { "label": "Team", "heading": "The right people join by request", "a": "Designer", "b": "Developer", "c": "Teacher", "text": "Requests are approved by the project lead." },
-        "proof": { "label": "Proof", "heading": "Evidence is reviewed, never faked", "a": "photo-of-pilot.jpg", "b": "Pending review", "c": "Verified", "text": "Only a reviewer can mark evidence as verified." },
-        "launch": { "label": "Launch", "heading": "Finished projects go public with outcomes", "a": "Outcome: study hub opened", "b": "Evidence is shown as verified only if reviewers confirmed it", "text": "Visitors see what was achieved and what was verified." }
-      }
-    },
     "modules": { "kicker": "THE MODULES", "open": "Open" },
     "why": {
       "kicker": "WHY Sollvara",
@@ -231,7 +217,7 @@
     "chooseRoleText": "Choose a dashboard role for your existing account.",
     "chooseRoleButton": "Save role",
     "shortcutChat": "Chat with a developer or customer",
-    "shortcutPayments": "Demo payments and history",
+    "shortcutPayments": "Payments and history",
     "buyer": { "title": "Buyer dashboard", "subtitle": "Create orders and track their status.", "createTitle": "New order", "orderTitle": "Order title", "orderDescription": "Describe what you need", "createButton": "Create order", "myOrders": "My orders", "noOrders": "No orders yet." },
     "developer": { "title": "Developer dashboard", "subtitle": "Browse and accept open orders.", "openOrders": "Open orders", "noOrders": "No open orders right now.", "accept": "Accept order" },
     "organization": { "title": "Organization dashboard", "subtitle": "Create and manage organizations.", "text": "Open the organizations page to create a new organization or manage existing ones.", "manage": "Manage organizations", "create": "Create organization" },
@@ -252,33 +238,16 @@
   },
   "payments": {
     "title": "Payments",
-    "subtitle": "Order and demo payment history.",
+    "subtitle": "Order and admin-verified payment history.",
     "developerTitle": "Developer payments",
-    "developerSubtitle": "View demo payments received from customers.",
-    "demoBanner": "Demo mode",
-    "demoBannerText": "No real money is transferred. Automatic payments and commission can be added later.",
-    "create": "Create demo payment",
+    "developerSubtitle": "View payment requests from customers.",
     "order": "Order",
     "selectOrder": "Select an order",
     "amount": "Amount (UZS)",
-    "createDemo": "Create demo payment",
-    "confirmDemo": "Confirm demo payment",
     "history": "Payment history",
     "empty": "No payments",
     "invalidAmount": "Enter a valid amount.",
     "noDeveloper": "This order has no developer.",
-    "demoCreated": "Demo payment created.",
-    "demoPaid": "Demo payment confirmed.",
-    "cardTitle": "Demo card",
-    "cardSecureHint": "Only the last 4 digits and expiry date are stored. CVV and the full card number are never stored.",
-    "cardHolder": "Cardholder",
-    "cardNumber": "Card number",
-    "cardExpiry": "Expiry date",
-    "saveCard": "Save demo card",
-    "cardSaved": "Demo card details saved.",
-    "cardSavedMask": "Saved card: •••• •••• •••• {last4}, expires {expiry}",
-    "cardNumberInvalid": "Enter a valid card number.",
-    "cardExpiryInvalid": "Use MM/YY for expiry.",
     "sendPayment": "Send payment",
     "sendTo": "Send to developer",
     "note": "Payment note",
@@ -304,10 +273,7 @@
     "status": {
       "pending": "Pending review",
       "verified": "Verified",
-      "rejected": "Rejected",
-      "demo_pending": "Demo pending",
-      "demo_paid": "Demo paid",
-      "demo_cancelled": "Demo cancelled"
+      "rejected": "Rejected"
     }
   },
   "adminPayments": {

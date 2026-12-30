@@ -21,27 +21,6 @@ export interface ChatMessage {
   created_at: string
 }
 
-export interface DemoPayment {
-  id: string
-  order_id: string
-  payer_id: string
-  payee_id: string
-  amount: number
-  currency: 'UZS'
-  status: 'demo_pending' | 'demo_paid' | 'demo_cancelled'
-  created_at: string
-}
-
-export interface DemoDeveloperCard {
-  id: string
-  user_id: string
-  card_holder: string
-  card_last4: string
-  card_expiry: string
-  created_at: string
-  updated_at: string
-}
-
 export type PaymentRequestStatus = 'pending' | 'verified' | 'rejected'
 
 export interface PaymentRequest {
