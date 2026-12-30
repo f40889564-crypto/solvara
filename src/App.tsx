@@ -21,6 +21,8 @@ import Admin from './pages/Admin'
 import AdminAccess from './pages/AdminAccess'
 import { ForgotPassword, ResetPassword } from './pages/Password'
 import Dashboard from './pages/Dashboard'
+import Chat from './pages/Chat'
+import Payments from './pages/Payments'
 
 function NotFound() {
   const { t } = useI18n()
@@ -56,6 +58,8 @@ export default function App() {
         <Route path="u/:username" element={<PublicProfile />} />
         <Route element={<RequireAuth />}>
           <Route path="dashboard" element={<Dashboard />} />
+          <Route path="chat" element={<Chat />} />
+          <Route path="payments" element={<Payments />} />
           <Route path="radar-new" element={<ProblemNew />} />
           <Route path="projects-new" element={<ProjectNew />} />
           <Route path="profile" element={<MyProfile />} />

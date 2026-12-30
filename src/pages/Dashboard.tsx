@@ -33,7 +33,7 @@ export default function Dashboard() {
     setLoading(true)
     setError(null)
     let query = supabase.from('orders').select('*').order('created_at', { ascending: false }).limit(60)
-    if (accountType === 'buyer') query = query.eq('buyer_id', user.id)
+    if (accountType === 'buyer' || accountType === 'organization') query = query.eq('buyer_id', user.id)
     if (accountType === 'developer') query = query.or(`status.eq.open,developer_id.eq.${user.id}`)
     const { data, error: err } = await query
     setOrders((data as Order[] | null) ?? [])
@@ -81,6 +81,14 @@ export default function Dashboard() {
       .eq('status', 'open')
     setBusy(false)
     if (err) return setError(err.message)
+    const order = orders.find((o) => o.id === id)
+    if (order) {
+      await supabase.from('conversations').insert({
+        order_id: id,
+        buyer_id: order.buyer_id,
+        developer_id: user.id,
+      })
+    }
     await load()
   }
 
@@ -113,8 +121,12 @@ export default function Dashboard() {
   return (
     <div className="container section stack-lg">
       <PageHead title={t(`dashboard.${accountType}.title`)} subtitle={t(`dashboard.${accountType}.subtitle`)} />
+      <div className="dashboard-shortcuts">
+        <Link to="/chat" className="shortcut-card"><span>💬</span><strong>{t('nav.chat')}</strong><small>{t('dashboard.shortcutChat')}</small></Link>
+        <Link to="/payments" className="shortcut-card"><span>💳</span><strong>{t('nav.payments')}</strong><small>{t('dashboard.shortcutPayments')}</small></Link>
+      </div>
       {error && <Alert>{error}</Alert>}
-      {accountType === 'buyer' && (
+      {(accountType === 'buyer' || accountType === 'organization') && (
         <>
           <form className="card stack" onSubmit={createOrder}>
             <h2>{t('dashboard.buyer.createTitle')}</h2>

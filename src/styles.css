@@ -701,6 +701,185 @@ textarea {
   font-size: 0.72rem;
   line-height: 1.25;
 }
+.dashboard-shortcuts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+.shortcut-card {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  grid-template-rows: auto auto;
+  column-gap: 0.7rem;
+  align-items: center;
+  color: var(--ink);
+  background: linear-gradient(145deg, #fff, #eff6ff);
+  border: 1px solid var(--blue-100);
+  border-radius: 14px;
+  padding: 0.85rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.15s, border-color 0.15s;
+}
+.shortcut-card:hover {
+  transform: translateY(-2px);
+  border-color: #93b4ed;
+}
+.shortcut-card span {
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: #dbeafe;
+  font-size: 1.35rem;
+}
+.shortcut-card strong {
+  line-height: 1.2;
+}
+.shortcut-card small {
+  color: var(--muted);
+}
+.chat-shell {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  min-height: 620px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+.chat-list {
+  border: 0;
+  border-right: 1px solid var(--line);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 1rem;
+}
+.chat-list-items {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 0.8rem;
+}
+.chat-contact {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  width: 100%;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  padding: 0.55rem;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+.chat-contact:hover,
+.chat-contact.active {
+  background: var(--blue-50);
+  border-color: var(--blue-100);
+}
+.chat-contact-copy {
+  display: grid;
+  min-width: 0;
+}
+.chat-contact-copy strong,
+.chat-contact-copy small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.chat-room {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 0;
+  background: #f8fafc;
+}
+.chat-room-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.8rem 1rem;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.chat-room-head div {
+  display: grid;
+  flex: 1;
+}
+.chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  overflow-y: auto;
+  max-height: 470px;
+  padding: 1rem;
+}
+.chat-message {
+  align-self: flex-start;
+  max-width: min(78%, 560px);
+  padding: 0.65rem 0.8rem;
+  border-radius: 14px 14px 14px 4px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+.chat-message.mine {
+  align-self: flex-end;
+  background: var(--blue-600);
+  color: #fff;
+  border-color: var(--blue-600);
+  border-radius: 14px 14px 4px 14px;
+}
+.chat-message p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.chat-message time {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.68rem;
+  opacity: 0.7;
+}
+.chat-compose {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.6rem;
+  padding: 0.8rem;
+  background: #fff;
+  border-top: 1px solid var(--line);
+}
+.payment-demo-banner {
+  padding: 1rem;
+  border: 1px solid #f0c75e;
+  border-radius: 14px;
+  background: #fff9df;
+}
+.payment-form {
+  display: grid;
+  gap: 0.75rem;
+  max-width: 620px;
+}
+.payment-list {
+  display: grid;
+  gap: 0.65rem;
+}
+.payment-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+.payment-card div {
+  display: grid;
+}
+.payment-card strong {
+  font-size: 1.05rem;
+}
 .pw-wrap {
   position: relative;
   display: block;
@@ -967,6 +1146,27 @@ td select {
   }
 }
 @media (max-width: 760px) {
+  .dashboard-shortcuts,
+  .chat-shell {
+    grid-template-columns: 1fr;
+  }
+  .chat-shell {
+    min-height: 720px;
+  }
+  .chat-list {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .chat-list-items {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .chat-contact-copy small {
+    display: none;
+  }
+  .payment-card {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
   .role-choice-grid {
     gap: 0.45rem;
   }

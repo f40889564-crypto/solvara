@@ -119,6 +119,8 @@ export function Layout() {
 
   const links = [
     ...(user ? [{ to: '/dashboard', label: t('nav.dashboard') }] : []),
+    ...(user ? [{ to: '/chat', label: t('nav.chat') }] : []),
+    ...(user ? [{ to: '/payments', label: t('nav.payments') }] : []),
     { to: '/radar', label: t('nav.radar') },
     { to: '/connect', label: t('nav.connect') },
     { to: '/projects', label: t('nav.projects') },

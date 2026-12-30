@@ -1,5 +1,46 @@
 export type Lang = 'en' | 'uz' | 'ru'
 export type AccountType = 'buyer' | 'developer' | 'organization'
+
+export interface Conversation {
+  id: string
+  order_id: string
+  buyer_id: string
+  developer_id: string
+  created_at: string
+  updated_at: string
+  order?: { id: string; title: string; status: string } | null
+  buyer?: PublicProfile | null
+  developer?: PublicProfile | null
+}
+
+export interface ChatMessage {
+  id: string
+  conversation_id: string
+  sender_id: string
+  body: string
+  created_at: string
+}
+
+export interface DemoPayment {
+  id: string
+  order_id: string
+  payer_id: string
+  payee_id: string
+  amount: number
+  currency: 'UZS'
+  status: 'demo_pending' | 'demo_paid' | 'demo_cancelled'
+  created_at: string
+}
+
+export interface DemoDeveloperCard {
+  id: string
+  user_id: string
+  card_holder: string
+  card_last4: string
+  card_expiry: string
+  created_at: string
+  updated_at: string
+}
 export type Role = 'user' | 'moderator' | 'admin'
 export type ProblemStatus = 'open' | 'in_progress' | 'solved' | 'archived' | 'hidden'
 export type ProjectStatus = 'planning' | 'active' | 'testing' | 'completed' | 'launched' | 'archived'
