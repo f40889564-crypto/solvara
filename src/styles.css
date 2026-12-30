@@ -621,6 +621,86 @@ textarea {
   display: grid;
   gap: 1rem;
 }
+.role-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.role-fieldset legend {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--navy-900);
+  padding: 0;
+  margin-bottom: 0.15rem;
+}
+.role-choice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.role-choice {
+  position: relative;
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 76px;
+  padding: 0.7rem;
+  border: 1px solid #d8e1ef;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff, #f8fbff);
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.role-choice:hover {
+  border-color: #93b4ed;
+  box-shadow: 0 5px 16px rgba(37, 99, 235, 0.09);
+  transform: translateY(-1px);
+}
+.role-choice.selected {
+  border-color: var(--blue-600);
+  background: linear-gradient(145deg, #eff6ff, #fff);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.14), 0 6px 18px rgba(37, 99, 235, 0.12);
+}
+.role-choice input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+.role-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  font-size: 1.25rem;
+  background: #e9f2ff;
+}
+.role-icon-buyer {
+  background: #fff1c9;
+}
+.role-icon-developer {
+  background: #dbeafe;
+}
+.role-icon-organization {
+  background: #dcfce7;
+}
+.role-copy {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.role-copy strong {
+  font-size: 0.82rem;
+  line-height: 1.15;
+}
+.role-copy small {
+  display: block;
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
 .pw-wrap {
   position: relative;
   display: block;
@@ -887,6 +967,22 @@ td select {
   }
 }
 @media (max-width: 760px) {
+  .role-choice-grid {
+    gap: 0.45rem;
+  }
+  .role-choice {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    min-height: 92px;
+    padding: 0.55rem 0.35rem;
+  }
+  .role-copy strong {
+    font-size: 0.76rem;
+  }
+  .role-copy small {
+    display: none;
+  }
   .menu-toggle {
     display: block;
   }

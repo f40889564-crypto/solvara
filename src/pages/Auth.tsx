@@ -4,6 +4,7 @@ import { useI18n } from '../lib/i18n'
 import { useAuth } from '../lib/auth'
 import { claimErrorKey, errorKey } from '../lib/util'
 import { Alert, PasswordInput } from '../components/ui'
+import type { AccountType } from '../lib/types'
 
 export function Login() {
   const { t } = useI18n()
@@ -12,7 +13,7 @@ export function Login() {
   const location = useLocation()
   const [params] = useSearchParams()
   const adminMode = params.get('admin') === '1'
-  const from = (location.state as { from?: string } | null)?.from ?? '/radar'
+  const from = (location.state as { from?: string } | null)?.from ?? '/dashboard'
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [code, setCode] = useState('')
@@ -123,6 +124,7 @@ export function Signup() {
   const [password, setPassword] = useState('')
   const [username, setUsername] = useState('')
   const [fullName, setFullName] = useState('')
+  const [accountType, setAccountType] = useState<AccountType | ''>('')
   const [agree, setAgree] = useState(false)
   const [wantAdmin, setWantAdmin] = useState(false)
   const [code, setCode] = useState('')
@@ -133,7 +135,7 @@ export function Signup() {
   const [confirmSent, setConfirmSent] = useState(false)
 
   useEffect(() => {
-    if (user && !claiming && !claimFailed) navigate('/profile', { replace: true })
+    if (user && !claiming && !claimFailed) navigate('/dashboard', { replace: true })
   }, [user, claiming, claimFailed, navigate])
 
   async function onSubmit(e: FormEvent) {
@@ -141,6 +143,10 @@ export function Signup() {
     setError(null)
     if (password.length < 6) {
       setError(t('errors.weakPassword'))
+      return
+    }
+    if (!accountType) {
+      setError(t('auth.accountTypeRequired'))
       return
     }
     const uname = username.trim().toLowerCase()
@@ -151,7 +157,7 @@ export function Signup() {
     const withCode = wantAdmin && code.trim().length > 0
     setBusy(true)
     if (withCode) setClaiming(true)
-    const res = await signUp({ email: email.trim(), password, username: uname, fullName, language: lang })
+    const res = await signUp({ email: email.trim(), password, username: uname, fullName, language: lang, accountType })
     if (res.error) {
       setBusy(false)
       setClaiming(false)
@@ -205,6 +211,24 @@ export function Signup() {
             {t('auth.fullName')}
             <input type="text" maxLength={80} autoComplete="name" value={fullName} onChange={(e) => setFullName(e.target.value)} />
           </label>
+          <fieldset className="role-fieldset">
+            <legend>{t('auth.accountTypeTitle')}</legend>
+            <small className="muted">{t('auth.accountTypeHint')}</small>
+            <div className="role-choice-grid">
+            {(['buyer', 'developer', 'organization'] as const).map((type) => (
+              <label key={type} className={`role-choice ${accountType === type ? 'selected' : ''}`}>
+                <input type="radio" name="accountType" value={type} checked={accountType === type} onChange={() => setAccountType(type)} required />
+                <span className={`role-icon role-icon-${type}`} aria-hidden="true">
+                  {type === 'buyer' ? '🧾' : type === 'developer' ? '💻' : '🏢'}
+                </span>
+                <span className="role-copy">
+                  <strong>{t(`auth.accountType.${type}.title`)}</strong>
+                  <small className="muted">{t(`auth.accountType.${type}.text`)}</small>
+                </span>
+              </label>
+            ))}
+            </div>
+          </fieldset>
           <label>
             {t('auth.username')}
             <input
@@ -213,7 +237,7 @@ export function Signup() {
               autoComplete="username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="solvara_user"
+              placeholder="Sollvara_user"
             />
             <small className="muted">{t('auth.usernameHint')}</small>
           </label>

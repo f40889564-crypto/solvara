@@ -197,7 +197,7 @@ export default function ProjectDetail() {
   useEffect(() => {
     if (!project) return
     setDocumentSeo({
-      title: `${project.title} — solvara`,
+      title: `${project.title} — Sollvara`,
       description: project.summary,
       path: `/projects/${id}`,
       noindex: true,

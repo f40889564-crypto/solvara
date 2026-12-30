@@ -18,5 +18,5 @@ test('renders landing', () => {
       </I18nProvider>
     </MemoryRouter>
   )
-  expect(screen.getAllByText(/solvara/i).length).toBeGreaterThan(0)
+  expect(screen.getAllByText(/Sollvara/i).length).toBeGreaterThan(0)
 })

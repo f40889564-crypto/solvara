@@ -1,7 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react'
 import type { Session, User } from '@supabase/supabase-js'
 import { supabase } from './supabase'
-import type { Lang, Profile } from './types'
+import type { AccountType, Lang, Profile } from './types'
 
 interface SignUpInput {
   email: string
@@ -9,12 +9,14 @@ interface SignUpInput {
   username?: string
   fullName?: string
   language: Lang
+  accountType: AccountType
 }
 
 interface AuthValue {
   session: Session | null
   user: User | null
   profile: Profile | null
+  accountType: AccountType | null
   loading: boolean
   isStaff: boolean
   isAdmin: boolean
@@ -23,6 +25,7 @@ interface AuthValue {
   signOut: () => Promise<void>
   refreshProfile: () => Promise<void>
   claimAdmin: (code: string) => Promise<{ ok: boolean; error?: string; retryAfter?: number }>
+  setAccountType: (accountType: AccountType) => Promise<{ error: string | null }>
 }
 
 const AuthContext = createContext<AuthValue | null>(null)
@@ -61,12 +64,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, [loadProfile])
 
-  const signUp: AuthValue['signUp'] = useCallback(async ({ email, password, username, fullName, language }) => {
+  const signUp: AuthValue['signUp'] = useCallback(async ({ email, password, username, fullName, language, accountType }) => {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
       options: {
-        data: { username: username?.trim().toLowerCase() || undefined, full_name: fullName?.trim() || undefined, language },
+        data: {
+          username: username?.trim().toLowerCase() || undefined,
+          full_name: fullName?.trim() || undefined,
+          language,
+          account_type: accountType,
+        },
         emailRedirectTo: window.location.origin,
       },
     })
@@ -92,6 +100,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await loadProfile(session?.user.id)
   }, [loadProfile, session?.user.id])
 
+  const setAccountType = useCallback(async (accountType: AccountType) => {
+    const { error } = await supabase.auth.updateUser({ data: { account_type: accountType } })
+    return { error: error?.message ?? null }
+  }, [])
+
   // The code is verified on the server only; it is never stored or compared in the browser.
   const claimAdmin: AuthValue['claimAdmin'] = useCallback(
     async (code) => {
@@ -112,6 +125,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       session,
       user: session?.user ?? null,
       profile,
+      accountType:
+        session?.user.user_metadata?.account_type === 'buyer' ||
+        session?.user.user_metadata?.account_type === 'developer' ||
+        session?.user.user_metadata?.account_type === 'organization'
+          ? session.user.user_metadata.account_type
+          : null,
       loading,
       isStaff: profile?.role === 'admin' || profile?.role === 'moderator',
       isAdmin: profile?.role === 'admin',
@@ -120,8 +139,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signOut,
       refreshProfile,
       claimAdmin,
+      setAccountType,
     }),
-    [session, profile, loading, signUp, signIn, signOut, refreshProfile, claimAdmin],
+    [session, profile, loading, signUp, signIn, signOut, refreshProfile, claimAdmin, setAccountType],
   )
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>

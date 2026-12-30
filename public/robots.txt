@@ -2,8 +2,14 @@ User-agent: *
 Allow: /
 Disallow: /admin
 Disallow: /admin-access
+Disallow: /dashboard
+Disallow: /forgot-password
+Disallow: /login
 Disallow: /notifications
 Disallow: /profile
+Disallow: /projects-new
+Disallow: /radar-new
 Disallow: /reset-password
+Disallow: /signup
 
 Sitemap: https://sollvara.netlify.app/sitemap.xml

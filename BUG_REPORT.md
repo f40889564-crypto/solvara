@@ -47,8 +47,8 @@ This report documents the QA audit performed on the solvara platform. The audit 
 ### 1. Supabase Redirect URLs Not Configured
 - **Impact:** Email confirmation and password reset will not work in production.
 - **Action:** Configure in Supabase Dashboard → Authentication → URL Configuration:
-  - Site URL: `https://solvara-756.netlify.app`
-  - Redirect URLs: `https://solvara-756.netlify.app`, `/login`, `/reset-password`
+  - Site URL: `https://sollvara.netlify.app`
+  - Redirect URLs: `https://sollvara.netlify.app`, `/login`, `/reset-password`
 
 ### 2. No Admin User Created
 - **Impact:** Admin panel is inaccessible.
@@ -74,7 +74,7 @@ This report documents the QA audit performed on the solvara platform. The audit 
 
 ## Deployment Status
 
-- **Live URL:** https://solvara-756.netlify.app
+- **Live URL:** https://sollvara.netlify.app
 - **Netlify Project ID:** a37d1f88-aedf-4090-bf83-705710658bad
 - **Netlify Admin:** https://app.netlify.com/projects/solvara-756
 - **Supabase Project:** xjzpvenblocixkdrgmts (ap-south-1)

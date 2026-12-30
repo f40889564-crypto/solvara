@@ -20,6 +20,7 @@ import Notifications from './pages/Notifications'
 import Admin from './pages/Admin'
 import AdminAccess from './pages/AdminAccess'
 import { ForgotPassword, ResetPassword } from './pages/Password'
+import Dashboard from './pages/Dashboard'
 
 function NotFound() {
   const { t } = useI18n()
@@ -54,6 +55,7 @@ export default function App() {
         <Route path="organizations/:id" element={<OrganizationDetail />} />
         <Route path="u/:username" element={<PublicProfile />} />
         <Route element={<RequireAuth />}>
+          <Route path="dashboard" element={<Dashboard />} />
           <Route path="radar-new" element={<ProblemNew />} />
           <Route path="projects-new" element={<ProjectNew />} />
           <Route path="profile" element={<MyProfile />} />

@@ -1,4 +1,5 @@
 export type Lang = 'en' | 'uz' | 'ru'
+export type AccountType = 'buyer' | 'developer' | 'organization'
 export type Role = 'user' | 'moderator' | 'admin'
 export type ProblemStatus = 'open' | 'in_progress' | 'solved' | 'archived' | 'hidden'
 export type ProjectStatus = 'planning' | 'active' | 'testing' | 'completed' | 'launched' | 'archived'

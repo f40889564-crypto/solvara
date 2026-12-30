@@ -4,7 +4,11 @@ function meta(selector: string, value: string) {
   let el = document.head.querySelector<HTMLMetaElement>(selector)
   if (!el) {
     el = document.createElement('meta')
-    const [attr, key] = selector.includes('property=') ? ['property', selector.match(/property="([^"]+)"/)?.[1]!] : ['name', selector.match(/name="([^"]+)"/)?.[1]!]
+    const property = selector.match(/property="([^"]+)"/)?.[1]
+    const name = selector.match(/name="([^"]+)"/)?.[1]
+    const key = property ?? name
+    if (!key) throw new Error(`Invalid meta selector: ${selector}`)
+    const attr = property ? 'property' : 'name'
     el.setAttribute(attr, key)
     document.head.appendChild(el)
   }
@@ -38,7 +42,7 @@ export function setDocumentSeo(options: {
   meta('meta[name="description"]', description)
   meta('meta[name="robots"]', options.noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large')
   meta('meta[name="googlebot"]', options.noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1')
-  meta('meta[property="og:site_name"]', 'solvara')
+  meta('meta[property="og:site_name"]', 'Sollvara')
   meta('meta[property="og:locale"]', locale)
   meta('meta[property="og:locale:alternate"]', locale === 'uz_UZ' ? 'en_US' : 'uz_UZ')
   meta('meta[property="og:title"]', title)

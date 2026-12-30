@@ -64,8 +64,8 @@ export default function OrganizationDetail() {
   useEffect(() => {
     if (!org) return
     setDocumentSeo({
-      title: `${org.name} — solvara`,
-      description: org.description || `${org.name} tashkiloti haqida solvara sahifasi.`,
+      title: `${org.name} — Sollvara`,
+      description: org.description || `${org.name} tashkiloti haqida Sollvara sahifasi.`,
       path: `/organizations/${id}`,
       jsonLd: {
         '@context': 'https://schema.org',
