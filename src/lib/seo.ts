@@ -39,6 +39,9 @@ export function setDocumentSeo(options: {
   const locale = document.documentElement.lang === 'uz' ? 'uz_UZ' : document.documentElement.lang === 'ru' ? 'ru_RU' : 'en_US'
 
   document.title = title
+  meta('meta[name="author"]', 'Sollvara')
+  meta('meta[name="application-name"]', 'Sollvara')
+  meta('meta[name="theme-color"]', '#0a1a3c')
   meta('meta[name="description"]', description)
   meta('meta[name="robots"]', options.noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large')
   meta('meta[name="googlebot"]', options.noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1')
@@ -50,6 +53,10 @@ export function setDocumentSeo(options: {
   meta('meta[property="og:url"]', url)
   meta('meta[property="og:type"]', 'website')
   meta('meta[property="og:image"]', `${BASE_URL}/og-image.png`)
+  meta('meta[property="og:image:secure_url"]', `${BASE_URL}/og-image.png`)
+  meta('meta[property="og:image:width"]', '1200')
+  meta('meta[property="og:image:height"]', '630')
+  meta('meta[property="og:image:alt"]', title)
   meta('meta[name="twitter:card"]', 'summary_large_image')
   meta('meta[name="twitter:title"]', title)
   meta('meta[name="twitter:description"]', description)

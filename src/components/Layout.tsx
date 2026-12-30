@@ -49,7 +49,7 @@ export function Layout() {
                 : path === '/u/' || path.startsWith('/u/')
                   ? { title: 'Foydalanuvchi profili — Sollvara', description: 'Sollvara foydalanuvchisining ochiq profili, muammolari va ishga tushirilgan loyihalari.' }
                   : { title: 'Sollvara — Muammodan imkoniyatgacha', description: 'Real muammolarni toping, AI bilan tahlil qiling, jamoa tuzing, yechimni sinang va isbotlangan natijani ishga tushiring.' }
-    const noindex = ['/login', '/signup', '/forgot-password', '/reset-password', '/dashboard', '/profile', '/notifications', '/admin', '/admin-access', '/radar-new', '/projects-new'].some((p) => path === p || path.startsWith(`${p}/`))
+    const noindex = ['/login', '/signup', '/forgot-password', '/reset-password', '/dashboard', '/chat', '/payments', '/profile', '/notifications', '/admin', '/admin-access', '/radar-new', '/projects-new'].some((p) => path === p || path.startsWith(`${p}/`))
     setDocumentSeo({ ...route, path, noindex })
   }, [location.pathname])
 

@@ -20,7 +20,7 @@ _Last updated: 2026-11-04_
 - `npm install`, `tsc -b`, `eslint .`, `vite build` all pass (run in a sandbox).
 - Opened in headless Chromium: landing, Radar, Connect, Projects, Launch, Login, Signup render with no JS errors; EN/UZ/RU switching changes headings and navigation; no horizontal overflow at 390 px; two CSS bugs found and fixed (hero overflow on phones, invisible header button on hover).
 - Translation files: 535 keys each in en/uz/ru, every key used in code exists.
-- New landing page (2026-11-05): animated network canvas, 3D hero scene (pointer-reactive cards + rotating cube), scroll-reveal sections, 3D tilt cards, code-drawn auto-playing demo reel (labelled as illustration, no real video, no fake numbers), "why solvara", "who it is for", FAQ. Checked in headless Chromium: no JS errors, 46/46 reveal blocks appear on scroll, no horizontal overflow at 390 px, `prefers-reduced-motion` respected. Not yet checked on real devices (animation smoothness/performance).
+- New landing page (2026-11-05): animated network canvas, 3D hero scene (pointer-reactive cards + rotating cube), scroll-reveal sections, 3D tilt cards, "why solvara", "who it is for", FAQ. Checked in headless Chromium: no JS errors, 46/46 reveal blocks appear on scroll, no horizontal overflow at 390 px, `prefers-reduced-motion` respected. Not yet checked on real devices (animation smoothness/performance).
 
 ## NOT verified yet
 - Real end-to-end flows in a browser connected to Supabase (signup with email confirmation, login, submitting a problem, voting, creating projects, uploading evidence). The sandbox has no internet access to Supabase, so only the database side was tested directly.
