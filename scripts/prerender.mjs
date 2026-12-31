@@ -45,8 +45,8 @@ async function fetchRows(table, query) {
 const routes = [
   {
     path: '/',
-    title: 'Zorvika — muammodan imkoniyatgacha',
-    description: 'Zorvika — real muammolarni topish, sun’iy intellekt bilan tahlil qilish, jamoa tuzish, yechimni sinash va isbotlangan natijani ishga tushirish platformasi.',
+    title: 'Zorvika — real muammolar va yechimlar platformasi',
+    description: 'Zorvika — real muammolarni topish, sun’iy intellekt bilan tahlil qilish, jamoa tuzish, yechimlarni sinash va isbotlangan natijani ishga tushirish platformasi.',
     noscript: '<h1>Zorvika — muammodan imkoniyatgacha</h1><p>Real muammolarni toping, sun’iy intellekt bilan tahlil qiling, jamoa tuzing, yechimlarni sinang va isbotlangan natijani ishga tushiring.</p><h2>Muammodan isbotlangan yechimgacha</h2><p>Radar, AI tahlil, hamkorlik, loyihalar, tekshiruv va ishga tushirish jarayonlari bitta platformada.</p>',
   },
   {

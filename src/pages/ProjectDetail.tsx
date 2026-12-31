@@ -200,7 +200,18 @@ export default function ProjectDetail() {
       title: `${project.title} — Zorvika`,
       description: project.summary,
       path: `/projects/${id}`,
-      noindex: true,
+      noindex: project.visibility !== 'public' || project.status === 'archived',
+      jsonLd: project.visibility === 'public' ? {
+        '@context': 'https://schema.org',
+        '@type': 'CreativeWork',
+        name: project.title,
+        description: project.summary,
+        url: `https://sollvara.netlify.app/projects/${id}`,
+        creator: {
+          '@type': 'Organization',
+          name: 'Zorvika',
+        },
+      } : undefined,
     })
   }, [project, id])
 
