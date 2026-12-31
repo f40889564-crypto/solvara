@@ -45,37 +45,37 @@ async function fetchRows(table, query) {
 const routes = [
   {
     path: '/',
-    title: 'Sollvara — muammodan imkoniyatgacha',
-    description: 'Sollvara — real muammolarni topish, sun’iy intellekt bilan tahlil qilish, jamoa tuzish, yechimni sinash va isbotlangan natijani ishga tushirish platformasi.',
-    noscript: '<h1>Sollvara — muammodan imkoniyatgacha</h1><p>Real muammolarni toping, sun’iy intellekt bilan tahlil qiling, jamoa tuzing, yechimlarni sinang va isbotlangan natijani ishga tushiring.</p><h2>Muammodan isbotlangan yechimgacha</h2><p>Radar, AI tahlil, hamkorlik, loyihalar, tekshiruv va ishga tushirish jarayonlari bitta platformada.</p>',
+    title: 'Zorvika — muammodan imkoniyatgacha',
+    description: 'Zorvika — real muammolarni topish, sun’iy intellekt bilan tahlil qilish, jamoa tuzish, yechimni sinash va isbotlangan natijani ishga tushirish platformasi.',
+    noscript: '<h1>Zorvika — muammodan imkoniyatgacha</h1><p>Real muammolarni toping, sun’iy intellekt bilan tahlil qiling, jamoa tuzing, yechimlarni sinang va isbotlangan natijani ishga tushiring.</p><h2>Muammodan isbotlangan yechimgacha</h2><p>Radar, AI tahlil, hamkorlik, loyihalar, tekshiruv va ishga tushirish jarayonlari bitta platformada.</p>',
   },
   {
     path: '/radar',
-    title: 'Real muammolar radari — Sollvara',
+    title: 'Real muammolar radari — Zorvika',
     description: 'Jamiyatdagi real muammolarni ko‘ring, ovoz bering, izoh qoldiring va yechim uchun jamoa toping.',
-    noscript: '<h1>Real muammolar radari</h1><p>Sollvara foydalanuvchilari real muammolarni ulashadi, ovoz beradi, muhokama qiladi va yechim uchun jamoa tuzadilar.</p>',
+    noscript: '<h1>Real muammolar radari</h1><p>Zorvika foydalanuvchilari real muammolarni ulashadi, ovoz beradi, muhokama qiladi va yechim uchun jamoa tuzadilar.</p>',
   },
   {
     path: '/connect',
-    title: 'Hamkorlar va jamoalar — Sollvara',
+    title: 'Hamkorlar va jamoalar — Zorvika',
     description: 'Loyiha uchun kerakli ko‘nikma va odamlarni toping yoki mavjud jamoaga qo‘shiling.',
     noscript: '<h1>Hamkorlar va jamoalar</h1><p>Kerakli ko‘nikmali odamlarni toping, loyihaga qo‘shilish so‘rovini yuboring va jamoa tuzing.</p>',
   },
   {
     path: '/projects',
-    title: 'Loyihalar — Sollvara',
+    title: 'Loyihalar — Zorvika',
     description: 'Muammoga bog‘langan yechim loyihalarini ko‘ring, jamoa tuzing va vazifalarni birga bajaring.',
-    noscript: '<h1>Sollvara loyihalari</h1><p>Muammoga bog‘langan yechim loyihalarini ko‘ring, rol va vazifalarni boshqarib birga ish qiling.</p>',
+    noscript: '<h1>Zorvika loyihalari</h1><p>Muammoga bog‘langan yechim loyihalarini ko‘ring, rol va vazifalarni boshqarib birga ish qiling.</p>',
   },
   {
     path: '/organizations',
-    title: 'Tashkilotlar — Sollvara',
+    title: 'Tashkilotlar — Zorvika',
     description: 'Tashkilotlarni ko‘ring, loyihalarga qo‘shiling va jamiyat muammolarini birga hal qiling.',
-    noscript: '<h1>Sollvara tashkilotlari</h1><p>Tashkilotlarni ko‘ring, loyihalarga qo‘shiling va jamiyat muammolarini birga hal qiling.</p>',
+    noscript: '<h1>Zorvika tashkilotlari</h1><p>Tashkilotlarni ko‘ring, loyihalarga qo‘shiling va jamiyat muammolarini birga hal qiling.</p>',
   },
   {
     path: '/launch',
-    title: 'Ishga tushirilgan yechimlar — Sollvara',
+    title: 'Ishga tushirilgan yechimlar — Zorvika',
     description: 'Tekshiruvdan o‘tgan dalillar bilan ishga tushirilgan real yechimlarni ko‘ring.',
     noscript: '<h1>Ishga tushirilgan yechimlar</h1><p>Tekshiruvdan o‘tgan dalillar bilan ishga tushirilgan real yechimlar va natijalari.</p>',
   },
@@ -108,8 +108,8 @@ async function addDynamicRoutes() {
   for (const problem of problems) {
     routes.push({
       path: `/radar/${problem.id}`,
-      title: `${problem.title} — Sollvara`,
-      description: String(problem.description ?? '').replace(/\s+/g, ' ').trim().slice(0, 160) || 'Real muammo va yechimlarni Sollvara platformasida ko‘ring.',
+      title: `${problem.title} — Zorvika`,
+      description: String(problem.description ?? '').replace(/\s+/g, ' ').trim().slice(0, 160) || 'Real muammo va yechimlarni Zorvika platformasida ko‘ring.',
       noscript: `<h1>${escapeHtml(problem.title)}</h1><p>${escapeHtml(String(problem.description ?? '').slice(0, 500))}</p>`,
     })
   }
@@ -117,15 +117,15 @@ async function addDynamicRoutes() {
   for (const project of projects) {
     routes.push({
       path: `/projects/${project.id}`,
-      title: `${project.title} — Sollvara`,
-      description: String(project.summary ?? '').replace(/\s+/g, ' ').trim().slice(0, 160) || 'Sollvara loyihasi haqida batafsil.',
+      title: `${project.title} — Zorvika`,
+      description: String(project.summary ?? '').replace(/\s+/g, ' ').trim().slice(0, 160) || 'Zorvika loyihasi haqida batafsil.',
       noscript: `<h1>${escapeHtml(project.title)}</h1><p>${escapeHtml(String(project.summary ?? '').slice(0, 500))}</p>`,
     })
     if (project.status === 'launched') {
       routes.push({
         path: `/launch/${project.id}`,
-        title: `${project.title} — Sollvara Launch`,
-        description: String(project.summary ?? '').replace(/\s+/g, ' ').trim().slice(0, 160) || 'Ishga tushirilgan Sollvara loyihasi.',
+        title: `${project.title} — Zorvika Launch`,
+        description: String(project.summary ?? '').replace(/\s+/g, ' ').trim().slice(0, 160) || 'Ishga tushirilgan Zorvika loyihasi.',
         noscript: `<h1>${escapeHtml(project.title)}</h1><p>${escapeHtml(String(project.summary ?? '').slice(0, 500))}</p>`,
       })
     }
@@ -134,8 +134,8 @@ async function addDynamicRoutes() {
   for (const organization of organizations) {
     routes.push({
       path: `/organizations/${organization.id}`,
-      title: `${organization.name} — Sollvara`,
-      description: String(organization.description ?? '').replace(/\s+/g, ' ').trim().slice(0, 160) || `${organization.name} tashkiloti haqida Sollvara sahifasi.`,
+      title: `${organization.name} — Zorvika`,
+      description: String(organization.description ?? '').replace(/\s+/g, ' ').trim().slice(0, 160) || `${organization.name} tashkiloti haqida Zorvika sahifasi.`,
       noscript: `<h1>${escapeHtml(organization.name)}</h1><p>${escapeHtml(String(organization.description ?? '').slice(0, 500))}</p>`,
     })
   }
@@ -144,8 +144,8 @@ async function addDynamicRoutes() {
     const name = profile.full_name || profile.username
     routes.push({
       path: `/u/${encodeURIComponent(profile.username)}`,
-      title: `${name} — Sollvara profili`,
-      description: String(profile.bio ?? '').replace(/\s+/g, ' ').trim().slice(0, 160) || `${name} foydalanuvchisining ochiq Sollvara profili.`,
+      title: `${name} — Zorvika profili`,
+      description: String(profile.bio ?? '').replace(/\s+/g, ' ').trim().slice(0, 160) || `${name} foydalanuvchisining ochiq Zorvika profili.`,
       noscript: `<h1>${escapeHtml(name)}</h1><p>${escapeHtml(String(profile.bio ?? '').slice(0, 500))}</p>`,
     })
   }
@@ -175,7 +175,7 @@ function applySeo(html, route) {
     url: canonical,
     isPartOf: {
       '@type': 'WebSite',
-      name: 'Sollvara',
+      name: 'Zorvika',
       url: baseUrl,
     },
   })
@@ -249,11 +249,11 @@ try {
   }
 
   for (const path of privateRoutes) {
-    const title = `Sollvara — ${path.replace('/', '')}`
+    const title = `Zorvika — ${path.replace('/', '')}`
     const route = {
       path,
       title,
-      description: 'Sollvara hesabingiz uchun shaxsiy sahifa.',
+      description: 'Zorvika hesabingiz uchun shaxsiy sahifa.',
       noindex: true,
       noscript: '<p>Bu sahifa shaxsiy hisob ma’lumotlari uchun mo‘ljallangan.</p>',
     }

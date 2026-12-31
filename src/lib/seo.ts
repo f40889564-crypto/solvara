@@ -39,13 +39,13 @@ export function setDocumentSeo(options: {
   const locale = document.documentElement.lang === 'uz' ? 'uz_UZ' : document.documentElement.lang === 'ru' ? 'ru_RU' : 'en_US'
 
   document.title = title
-  meta('meta[name="author"]', 'Sollvara')
-  meta('meta[name="application-name"]', 'Sollvara')
+  meta('meta[name="author"]', 'Zorvika')
+  meta('meta[name="application-name"]', 'Zorvika')
   meta('meta[name="theme-color"]', '#0a1a3c')
   meta('meta[name="description"]', description)
   meta('meta[name="robots"]', options.noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large')
   meta('meta[name="googlebot"]', options.noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1')
-  meta('meta[property="og:site_name"]', 'Sollvara')
+  meta('meta[property="og:site_name"]', 'Zorvika')
   meta('meta[property="og:locale"]', locale)
   meta('meta[property="og:locale:alternate"]', locale === 'uz_UZ' ? 'en_US' : 'uz_UZ')
   meta('meta[property="og:title"]', title)

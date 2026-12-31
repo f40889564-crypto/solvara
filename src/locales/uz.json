@@ -35,13 +35,13 @@
     "payments": "To‘lovlar",
     "organizations": "Tashkilotlar"
   },
-  "footer": { "safety": "Sollvara xavfsiz hamkorlik uchun yaratilgan: ochiq shaxsiy xabarlar yo‘q, shikoyatlarni moderatorlar ko‘rib chiqadi, tasdiqlash hech qachon soxtalashtirilmaydi." },
+  "footer": { "safety": "Zorvika xavfsiz hamkorlik uchun yaratilgan: ochiq shaxsiy xabarlar yo‘q, shikoyatlarni moderatorlar ko‘rib chiqadi, tasdiqlash hech qachon soxtalashtirilmaydi." },
   "home": {
     "example": "Namuna tasvir",
     "scroll": "Batafsil bilish uchun pastga suring",
     "hero": {
       "eyebrow": "MUAMMOLAR · JAMOALAR · ISBOT · ISHGA TUSHIRISH",
-      "subtitle": "Sollvara — odamlar va tashkilotlar real hayotdagi muammolarni topadigan, ularni sun’iy intellekt bilan tahlil qiladigan, to‘g‘ri hamkorlarni topadigan, yechimlarni sinaydigan, dalil to‘playdigan va haqiqatan ishlaydigan yechimni ishga tushiradigan platforma.",
+      "subtitle": "Zorvika — odamlar va tashkilotlar real hayotdagi muammolarni topadigan, ularni sun’iy intellekt bilan tahlil qiladigan, to‘g‘ri hamkorlarni topadigan, yechimlarni sinaydigan, dalil to‘playdigan va haqiqatan ishlaydigan yechimni ishga tushiradigan platforma.",
       "ctaPrimary": "Real muammolarni ko‘rish",
       "ctaSecondary": "Qanday ishlashini ko‘rish",
       "note": "Ko‘rib chiqish uchun ro‘yxatdan o‘tish shart emas. Hisob faqat ovoz berish, izoh yozish yoki loyiha qurish uchun kerak."
@@ -62,10 +62,10 @@
       "safe": "So‘rov orqali qo‘shilish · moderatorlarga shikoyat"
     },
     "what": {
-      "kicker": "Sollvara NIMA",
+      "kicker": "Zorvika NIMA",
       "title": "Muammoni haqiqiy, isbotlangan yechimga aylantiradigan yagona joy",
       "p1": "Har kuni odamlar atrofidagi muammolarni ko‘radi: maktablarda, shaharlarda, qishloqlarda, shifoxonalarda, kompaniyalarda. Ularning ko‘pi harakatga aylanmaydi, chunki hech kim ularni ko‘rmaydi, to‘g‘ri jamoa yo‘q va nima ishlashini hech kim isbotlay olmaydi.",
-      "p2": "Sollvara butun yo‘lga bitta uy beradi. Muammoni yozasiz, AI tahlilini olasiz, hamkor topasiz, loyihani yuritasiz, real hayotda sinaysiz, dalil yuborasiz va tasdiqlangan natijani e’lon qilasiz.",
+      "p2": "Zorvika butun yo‘lga bitta uy beradi. Muammoni yozasiz, AI tahlilini olasiz, hamkor topasiz, loyihani yuritasiz, real hayotda sinaysiz, dalil yuborasiz va tasdiqlangan natijani e’lon qilasiz.",
       "b1": "Radarda real muammolarni ulashing va muhokama qiling",
       "b2": "Variantlar, xavflar va yo‘l xaritasi bilan tuzilgan AI tahlilini oling",
       "b3": "Jamoa tuzing, vazifalarni bo‘ling va jarayonni birga kuzating",
@@ -80,7 +80,7 @@
         "b": { "title": "To‘g‘ri odamlar uchrashmaydi", "text": "Ko‘nikma va xohish bor, lekin ular turli chatlar, maktablar va shaharlarda tarqoq." },
         "c": { "title": "Nima ishlashini hech kim bilmaydi", "text": "Sinov va dalilsiz yechimga ishonish ham, uni yaxshilash ham qiyin." }
       },
-      "solution": "Sollvara uchalasini bog‘laydi: muammolar ko‘rinadi, jamoalar tuziladi, natijalar isbotlanadi."
+      "solution": "Zorvika uchalasini bog‘laydi: muammolar ko‘rinadi, jamoalar tuziladi, natijalar isbotlanadi."
     },
     "how": {
       "kicker": "QANDAY ISHLAYDI",
@@ -97,8 +97,8 @@
     },
     "modules": { "kicker": "MODULLAR", "open": "Ochish" },
     "why": {
-      "kicker": "NEGA Sollvara",
-      "title": "Odamlar nega Sollvara ni tanlaydi",
+      "kicker": "NEGA Zorvika",
+      "title": "Odamlar nega Zorvika ni tanlaydi",
       "items": {
         "all": { "title": "G‘oyadan ishga tushirishgacha bitta joy", "text": "Muammolar, jamoalar, vazifalar, sinov, isbot va ishga tushirish beshta tarqoq vosita o‘rniga bitta bog‘langan jarayonda." },
         "ai": { "title": "Haqiqiy AI tahlili", "text": "Haqiqiy AI modeli muammongizni xavfsiz serverda tahlil qiladi: uchta variant, imkoniyat, xavflar, resurslar va yo‘l xaritasi. Qotib qolgan shablon emas." },
@@ -126,7 +126,7 @@
         "q2": { "q": "AI tahlili qanday ishlaydi?", "a": "“Tahlil” tugmasini bossangiz, muammo matni brauzeringizdan emas, xavfsiz serverdan AI modeliga yuboriladi. Siz qisqacha mazmun, asosiy sabablar, uchta yechim varianti, xavflar, zarur resurslar va yo‘l xaritasini olasiz. AI xato qilishi mumkin, shuning uchun uni boshlang‘ich nuqta deb biling va tekshiring." },
         "q3": { "q": "Dalil qanday tasdiqlanadi?", "a": "Dalil dastlab kutilmoqda holatida bo‘ladi. Uni faqat moderator yoki admin tasdiqlangan, rad etilgan yoki qo‘shimcha ma’lumot kerak holatiga o‘tkaza oladi va ular o‘z dalilini tasdiqlay olmaydi. Har bir tekshiruv audit jurnaliga yoziladi." },
         "q4": { "q": "Ma’lumotlarim maxfiymi?", "a": "Pochtangiz hech qachon ochiq ko‘rsatilmaydi. Profilingizda faqat o‘zingiz to‘ldirganlaringiz ko‘rinadi, dalil fayllari esa faqat jamoangiz va tekshiruvchilarga ko‘rinadi." },
-        "q5": { "q": "Notanish odamlar menga yozishi mumkinmi?", "a": "Yo‘q. Sollvara da ochiq shaxsiy xabarlar yo‘q. Odamlar loyihaga qo‘shilish so‘rovi yuboradi, qabul qilish-qilmaslikni jamoa hal qiladi." },
+        "q5": { "q": "Notanish odamlar menga yozishi mumkinmi?", "a": "Yo‘q. Zorvika da ochiq shaxsiy xabarlar yo‘q. Odamlar loyihaga qo‘shilish so‘rovi yuboradi, qabul qilish-qilmaslikni jamoa hal qiladi." },
         "q6": { "q": "Qaysi tillar qo‘llab-quvvatlanadi?", "a": "Ingliz, o‘zbek va rus tillari. Yuqoridagi paneldan istalgan payt tilni almashtiring, tanlovingiz eslab qolinadi." }
       }
     },
@@ -137,9 +137,9 @@
   },
   "landing": {
     "eyebrow": "Muammolar · Jamoalar · Isbot · Ishga tushirish",
-    "subtitle": "Sollvara odamlar va tashkilotlarga real hayotdagi muammolarni topish, ularni sun’iy intellekt bilan tahlil qilish, hamkor topish, yechimlarni sinash, dalil to‘plash va ishlaydigan yechimni ishga tushirishda yordam beradi.",
+    "subtitle": "Zorvika odamlar va tashkilotlarga real hayotdagi muammolarni topish, ularni sun’iy intellekt bilan tahlil qilish, hamkor topish, yechimlarni sinash, dalil to‘plash va ishlaydigan yechimni ishga tushirishda yordam beradi.",
     "ctaExplore": "Radarni ko‘rish",
-    "ctaJoin": "Sollvara ga qo‘shilish",
+    "ctaJoin": "Zorvika ga qo‘shilish",
     "ctaSubmit": "Muammo yuborish",
     "flowTitle": "Muammodan tasdiqlangan yechimgacha",
     "flow": {
@@ -162,13 +162,13 @@
     "finalText": "O‘zingizga muhim muammoni ulashishdan boshlang."
   },
   "modules": {
-    "radar": { "name": "Sollvara Radar", "text": "Real muammolarni yuboring, qidiring, ovoz bering va muhokama qiling." },
-    "architect": { "name": "Sollvara AI Architect", "text": "AI tahlili: uchta yechim, xavflar, resurslar va yo‘l xaritasi." },
-    "connect": { "name": "Sollvara Connect", "text": "Hamkorlarni toping va so‘rov orqali jamoaga qo‘shiling." },
-    "projects": { "name": "Sollvara Projects", "text": "Jamoangiz uchun rollar, vazifalar va jarayon." },
-    "reality": { "name": "Sollvara Reality", "text": "Real sinov fikrlari va natijalarini to‘plang." },
-    "proof": { "name": "Sollvara Proof", "text": "Dalil yuboring va tekshiruv holatini kuzating." },
-    "launch": { "name": "Sollvara Launch", "text": "Tugallangan loyihalarni natija va dalillar bilan e’lon qiling." },
+    "radar": { "name": "Zorvika Radar", "text": "Real muammolarni yuboring, qidiring, ovoz bering va muhokama qiling." },
+    "architect": { "name": "Zorvika AI Architect", "text": "AI tahlili: uchta yechim, xavflar, resurslar va yo‘l xaritasi." },
+    "connect": { "name": "Zorvika Connect", "text": "Hamkorlarni toping va so‘rov orqali jamoaga qo‘shiling." },
+    "projects": { "name": "Zorvika Projects", "text": "Jamoangiz uchun rollar, vazifalar va jarayon." },
+    "reality": { "name": "Zorvika Reality", "text": "Real sinov fikrlari va natijalarini to‘plang." },
+    "proof": { "name": "Zorvika Proof", "text": "Dalil yuboring va tekshiruv holatini kuzating." },
+    "launch": { "name": "Zorvika Launch", "text": "Tugallangan loyihalarni natija va dalillar bilan e’lon qiling." },
     "admin": { "name": "Admin panel", "text": "Xodimlar uchun moderatsiya, tekshiruv va audit jurnali." }
   },
   "auth": {
@@ -261,7 +261,7 @@
     "howTo": "To‘lov bo‘yicha ko‘rsatma",
     "manualGuide": "Avval to‘lovni bank yoki boshqa ishonchli usul orqali hisobingizdan amalga oshiring. Keyin chek rasmini yuklab, to‘lovni yuboring.",
     "gross": "Yuborilgan summa",
-    "commission": "Sollvara komissiyasi (10%)",
+    "commission": "Zorvika komissiyasi (10%)",
     "developerShare": "Dasturchi ulushi (90%)",
     "submit": "To‘lovni yuborish",
     "fileType": "Faqat JPEG, PNG yoki WebP rasm yuklang.",
@@ -277,7 +277,7 @@
     "verifiedCount": "Tasdiqlangan",
     "totalSubmitted": "Yuborilgan jami summa",
     "earnings": "Dasturchi tushumi",
-    "commissionTotal": "Sollvara komissiyasi",
+    "commissionTotal": "Zorvika komissiyasi",
     "resubmit": "Qayta yuborish",
     "resubmitAmount": "Yangi to‘lov summasi",
     "resubmitNote": "Yangi izoh",
@@ -348,7 +348,7 @@
     "evidence": { "pending": "Tekshiruvni kutmoqda", "needs_info": "Qo‘shimcha ma’lumot kerak", "verified": "Tasdiqlangan", "rejected": "Rad etilgan" }
   },
   "radar": {
-    "title": "Sollvara Radar",
+    "title": "Zorvika Radar",
     "subtitle": "Haqiqiy odamlarning haqiqiy muammolari. Ovoz bering, muhokama qiling va hal qilishni boshlang.",
     "submit": "Muammo yuborish",
     "searchPlaceholder": "Muammolarni qidirish…",
@@ -423,7 +423,7 @@
     "disclaimer": "AI takliflari xato bo‘lishi mumkin. Harakat qilishdan oldin tekshiring."
   },
   "connect": {
-    "title": "Sollvara Connect",
+    "title": "Zorvika Connect",
     "subtitle": "Hamkor va jamoalarni toping. Qo‘shilish so‘rov va tasdiq orqali amalga oshadi.",
     "tab": { "people": "Odamlar", "teams": "A’zo izlayotgan jamoalar" },
     "searchPeople": "Ism yoki foydalanuvchi nomi bo‘yicha qidirish…",
@@ -441,10 +441,10 @@
     "requestPending": "So‘rov kutilmoqda",
     "messagePlaceholder": "Jamoaga qisqa xabar (ixtiyoriy)",
     "sendRequest": "So‘rov yuborish",
-    "noDm": "Sollvara da ochiq shaxsiy xabar almashinuvi yo‘q. Jamoa so‘rovingizga platforma ichida javob beradi."
+    "noDm": "Zorvika da ochiq shaxsiy xabar almashinuvi yo‘q. Jamoa so‘rovingizga platforma ichida javob beradi."
   },
   "projects": {
-    "title": "Sollvara Projects",
+    "title": "Zorvika Projects",
     "subtitle": "Yechimlarni birga quring: rollar, vazifalar va jarayon.",
     "new": "Yangi loyiha",
     "explore": "Ko‘rish",
@@ -540,7 +540,7 @@
     "update": "Yangilash",
     "unpublish": "E’londan olish",
     "viewPublic": "Ochiq sahifani ko‘rish",
-    "title": "Sollvara Launch",
+    "title": "Zorvika Launch",
     "subtitle": "Jamoalari tomonidan tugallanib e’lon qilingan loyihalar.",
     "none": "Hozircha ishga tushirilgan loyiha yo‘q.",
     "noneHint": "Ishga tushirilgan loyihalar shu yerda ko‘rinadi.",
@@ -548,8 +548,8 @@
     "about": "Loyiha haqida",
     "outcomeTitle": "Natija",
     "evidenceTitle": "Dalillar",
-    "publicNoVerified": "Bu loyiha uchun Sollvara tekshiruvchilari hali hech qanday dalilni tasdiqlamagan.",
-    "verifiedNote": "Sollvara tekshiruvchilari {n} ta dalilni tasdiqlagan."
+    "publicNoVerified": "Bu loyiha uchun Zorvika tekshiruvchilari hali hech qanday dalilni tasdiqlamagan.",
+    "verifiedNote": "Zorvika tekshiruvchilari {n} ta dalilni tasdiqlagan."
   },
   "profile": {
     "title": "Sizning profilingiz",

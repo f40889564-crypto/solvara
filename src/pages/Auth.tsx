@@ -237,7 +237,7 @@ export function Signup() {
               autoComplete="username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="Sollvara_user"
+              placeholder="Zorvika_user"
             />
             <small className="muted">{t('auth.usernameHint')}</small>
           </label>

@@ -35,13 +35,13 @@
     "payments": "Payments",
     "organizations": "Organizations"
   },
-  "footer": { "safety": "Sollvara is built for safe collaboration: no public direct messaging, reports are reviewed by moderators, and verification is never faked." },
+  "footer": { "safety": "Zorvika is built for safe collaboration: no public direct messaging, reports are reviewed by moderators, and verification is never faked." },
   "home": {
     "example": "Example illustration",
     "scroll": "Scroll to learn more",
     "hero": {
       "eyebrow": "PROBLEMS · TEAMS · PROOF · LAUNCH",
-      "subtitle": "Sollvara is a platform where people and organizations discover real-world problems, analyze them with AI, find the right collaborators, test solutions, collect evidence and launch what really works.",
+      "subtitle": "Zorvika is a platform where people and organizations discover real-world problems, analyze them with AI, find the right collaborators, test solutions, collect evidence and launch what really works.",
       "ctaPrimary": "Explore real problems",
       "ctaSecondary": "See how it works",
       "note": "No sign-up needed to look around. Create an account only when you want to vote, comment or build."
@@ -62,10 +62,10 @@
       "safe": "Join by request · report to moderators"
     },
     "what": {
-      "kicker": "WHAT IS Sollvara",
+      "kicker": "WHAT IS Zorvika",
       "title": "One place to turn a problem into a real, proven solution",
       "p1": "Every day people notice problems around them: in schools, cities, villages, hospitals and companies. Most of these problems never turn into action, because nobody sees them, nobody has the right team and nobody can prove what works.",
-      "p2": "Sollvara gives the whole journey a home. You describe a problem, get an AI analysis, find collaborators, run the project, test it in the real world, submit evidence and publish the verified result.",
+      "p2": "Zorvika gives the whole journey a home. You describe a problem, get an AI analysis, find collaborators, run the project, test it in the real world, submit evidence and publish the verified result.",
       "b1": "Share and discuss real problems on the Radar",
       "b2": "Get a structured AI analysis with options, risks and a roadmap",
       "b3": "Build a team, split tasks and track progress together",
@@ -80,7 +80,7 @@
         "b": { "title": "The right people never meet", "text": "Skills and motivation exist, but they are scattered across chats, schools and cities." },
         "c": { "title": "Nobody can tell what works", "text": "Without testing and evidence, it is hard to trust a solution or to improve it." }
       },
-      "solution": "Sollvara connects all three: problems get seen, teams form, and results get proven."
+      "solution": "Zorvika connects all three: problems get seen, teams form, and results get proven."
     },
     "how": {
       "kicker": "HOW IT WORKS",
@@ -97,8 +97,8 @@
     },
     "modules": { "kicker": "THE MODULES", "open": "Open" },
     "why": {
-      "kicker": "WHY Sollvara",
-      "title": "Why people choose Sollvara",
+      "kicker": "WHY Zorvika",
+      "title": "Why people choose Zorvika",
       "items": {
         "all": { "title": "One place, idea to launch", "text": "Problems, teams, tasks, testing, proof and launch live in one connected flow instead of five scattered tools." },
         "ai": { "title": "Real AI analysis", "text": "A real AI model analyses your problem on a secure server: three options, feasibility, risks, resources and a roadmap. Not a fixed template." },
@@ -126,7 +126,7 @@
         "q2": { "q": "How does the AI analysis work?", "a": "When you press Analyze, the problem text is sent to an AI model from a secure server, never from your browser. You get a summary, root causes, three solution options, risks, required resources and a roadmap. AI can be wrong, so treat it as a starting point and verify it." },
         "q3": { "q": "How is evidence verified?", "a": "Evidence starts as pending. Only moderators or admins can change it to verified, rejected or needs more info, and they cannot verify their own evidence. Every review is stored in an audit log." },
         "q4": { "q": "Is my information private?", "a": "Your email is never shown publicly. Your profile shows only what you choose to fill in, and evidence files are visible only to your team and reviewers." },
-        "q5": { "q": "Can strangers message me?", "a": "No. Sollvara has no open private messaging. People can send a join request to a project, and the team decides whether to accept." },
+        "q5": { "q": "Can strangers message me?", "a": "No. Zorvika has no open private messaging. People can send a join request to a project, and the team decides whether to accept." },
         "q6": { "q": "Which languages are supported?", "a": "English, Uzbek and Russian. Use the language switch in the top bar at any time; your choice is remembered." }
       }
     },
@@ -137,9 +137,9 @@
   },
   "landing": {
     "eyebrow": "Problems · Teams · Proof · Launch",
-    "subtitle": "Sollvara helps people and organizations discover real-world problems, analyze them with AI, find collaborators, test solutions, collect evidence and launch what works.",
+    "subtitle": "Zorvika helps people and organizations discover real-world problems, analyze them with AI, find collaborators, test solutions, collect evidence and launch what works.",
     "ctaExplore": "Explore the Radar",
-    "ctaJoin": "Join Sollvara",
+    "ctaJoin": "Join Zorvika",
     "ctaSubmit": "Submit a problem",
     "flowTitle": "From a problem to a validated solution",
     "flow": {
@@ -162,13 +162,13 @@
     "finalText": "Start by sharing a problem you care about."
   },
   "modules": {
-    "radar": { "name": "Sollvara Radar", "text": "Submit, search, vote and discuss real-world problems." },
-    "architect": { "name": "Sollvara AI Architect", "text": "AI analysis: three solutions, risks, resources and a roadmap." },
-    "connect": { "name": "Sollvara Connect", "text": "Find collaborators and join teams by request." },
-    "projects": { "name": "Sollvara Projects", "text": "Roles, tasks and progress for your team." },
-    "reality": { "name": "Sollvara Reality", "text": "Collect real-world testing feedback and results." },
-    "proof": { "name": "Sollvara Proof", "text": "Submit evidence and track its review status." },
-    "launch": { "name": "Sollvara Launch", "text": "Publish finished projects with outcomes and evidence." },
+    "radar": { "name": "Zorvika Radar", "text": "Submit, search, vote and discuss real-world problems." },
+    "architect": { "name": "Zorvika AI Architect", "text": "AI analysis: three solutions, risks, resources and a roadmap." },
+    "connect": { "name": "Zorvika Connect", "text": "Find collaborators and join teams by request." },
+    "projects": { "name": "Zorvika Projects", "text": "Roles, tasks and progress for your team." },
+    "reality": { "name": "Zorvika Reality", "text": "Collect real-world testing feedback and results." },
+    "proof": { "name": "Zorvika Proof", "text": "Submit evidence and track its review status." },
+    "launch": { "name": "Zorvika Launch", "text": "Publish finished projects with outcomes and evidence." },
     "admin": { "name": "Admin panel", "text": "Moderation, reviews and audit logs for staff." }
   },
   "auth": {
@@ -261,7 +261,7 @@
     "howTo": "Payment instructions",
     "manualGuide": "First complete the transfer using your bank or another trusted payment method. Then upload the receipt and submit the payment.",
     "gross": "Amount sent",
-    "commission": "Sollvara commission (10%)",
+    "commission": "Zorvika commission (10%)",
     "developerShare": "Developer share (90%)",
     "submit": "Submit payment",
     "fileType": "Upload only JPEG, PNG or WebP images.",
@@ -277,7 +277,7 @@
     "verifiedCount": "Verified",
     "totalSubmitted": "Total submitted",
     "earnings": "Developer earnings",
-    "commissionTotal": "Sollvara commission",
+    "commissionTotal": "Zorvika commission",
     "resubmit": "Resubmit",
     "resubmitAmount": "New payment amount",
     "resubmitNote": "New payment note",
@@ -348,7 +348,7 @@
     "evidence": { "pending": "Pending review", "needs_info": "Needs more info", "verified": "Verified", "rejected": "Rejected" }
   },
   "radar": {
-    "title": "Sollvara Radar",
+    "title": "Zorvika Radar",
     "subtitle": "Real problems from real people. Vote, discuss and start solving.",
     "submit": "Submit a problem",
     "searchPlaceholder": "Search problems…",
@@ -423,7 +423,7 @@
     "disclaimer": "AI suggestions can be wrong. Verify before acting."
   },
   "connect": {
-    "title": "Sollvara Connect",
+    "title": "Zorvika Connect",
     "subtitle": "Find collaborators and teams. Joining happens by request and approval.",
     "tab": { "people": "People", "teams": "Teams looking for members" },
     "searchPeople": "Search by name or username…",
@@ -441,10 +441,10 @@
     "requestPending": "Request pending",
     "messagePlaceholder": "Short message to the team (optional)",
     "sendRequest": "Send request",
-    "noDm": "Sollvara has no open private messaging. Teams answer your request inside the platform."
+    "noDm": "Zorvika has no open private messaging. Teams answer your request inside the platform."
   },
   "projects": {
-    "title": "Sollvara Projects",
+    "title": "Zorvika Projects",
     "subtitle": "Build solutions together: roles, tasks and progress.",
     "new": "New project",
     "explore": "Explore",
@@ -540,7 +540,7 @@
     "update": "Update launch",
     "unpublish": "Unpublish",
     "viewPublic": "View public page",
-    "title": "Sollvara Launch",
+    "title": "Zorvika Launch",
     "subtitle": "Projects that were completed and published by their teams.",
     "none": "No launched projects yet.",
     "noneHint": "Launched projects will appear here.",
@@ -548,8 +548,8 @@
     "about": "About",
     "outcomeTitle": "Outcome",
     "evidenceTitle": "Evidence",
-    "publicNoVerified": "No evidence has been verified by Sollvara reviewers for this project yet.",
-    "verifiedNote": "{n} evidence item(s) verified by Sollvara reviewers."
+    "publicNoVerified": "No evidence has been verified by Zorvika reviewers for this project yet.",
+    "verifiedNote": "{n} evidence item(s) verified by Zorvika reviewers."
   },
   "profile": {
     "title": "Your profile",

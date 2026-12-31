@@ -50,7 +50,7 @@ export default function ProblemDetail() {
     if (!problem) return
     const description = problem.description.replace(/\s+/g, ' ').trim()
     setDocumentSeo({
-      title: `${problem.title} — Sollvara`,
+      title: `${problem.title} — Zorvika`,
       description,
       path: `/radar/${id}`,
       jsonLd: {

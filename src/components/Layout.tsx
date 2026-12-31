@@ -8,7 +8,7 @@ import { Alert, Avatar, Spinner } from './ui'
 
 function Logo() {
   return (
-    <Link to="/" className="logo" aria-label="Sollvara">
+    <Link to="/" className="logo" aria-label="Zorvika">
       <svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true">
         <defs>
           <linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
@@ -19,7 +19,7 @@ function Logo() {
         <rect width="64" height="64" rx="16" fill="url(#lg)" />
         <path d="M44 21C39 14 20 15 20 24c0 10 24 6 24 17 0 10-19 11-25 3" fill="none" stroke="#fff" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span>Sollvara</span>
+      <span>Zorvika</span>
     </Link>
   )
 }
@@ -35,20 +35,20 @@ export function Layout() {
   useEffect(() => {
     const path = location.pathname
     const route = path === '/'
-      ? { title: 'Sollvara — Muammodan imkoniyatgacha', description: 'Real muammolarni toping, AI bilan tahlil qiling, jamoa tuzing, yechimni sinang va isbotlangan natijani ishga tushiring.' }
+      ? { title: 'Zorvika — Muammodan imkoniyatgacha', description: 'Real muammolarni toping, AI bilan tahlil qiling, jamoa tuzing, yechimni sinang va isbotlangan natijani ishga tushiring.' }
       : path === '/radar' || path.startsWith('/radar/')
-        ? { title: 'Real muammolar radari — Sollvara', description: 'Jamiyatdagi real muammolarni ko‘ring, ovoz bering, izoh qoldiring va yechim uchun jamoa toping.' }
+        ? { title: 'Real muammolar radari — Zorvika', description: 'Jamiyatdagi real muammolarni ko‘ring, ovoz bering, izoh qoldiring va yechim uchun jamoa toping.' }
         : path === '/connect'
-          ? { title: 'Hamkorlar va jamoalar — Sollvara', description: 'Loyiha uchun kerakli ko‘nikma va odamlarni toping yoki mavjud jamoaga qo‘shiling.' }
+          ? { title: 'Hamkorlar va jamoalar — Zorvika', description: 'Loyiha uchun kerakli ko‘nikma va odamlarni toping yoki mavjud jamoaga qo‘shiling.' }
           : path === '/projects' || path.startsWith('/projects/')
-            ? { title: 'Loyihalar — Sollvara', description: 'Muammoga bog‘langan yechim loyihalarini ko‘ring, jamoa tuzing va vazifalarni birga bajaring.' }
+            ? { title: 'Loyihalar — Zorvika', description: 'Muammoga bog‘langan yechim loyihalarini ko‘ring, jamoa tuzing va vazifalarni birga bajaring.' }
             : path === '/organizations' || path.startsWith('/organizations/')
-              ? { title: 'Tashkilotlar — Sollvara', description: 'Tashkilotlarni ko‘ring, loyihalarga qo‘shiling va jamiyat muammolarini birga hal qiling.' }
+              ? { title: 'Tashkilotlar — Zorvika', description: 'Tashkilotlarni ko‘ring, loyihalarga qo‘shiling va jamiyat muammolarini birga hal qiling.' }
               : path === '/launch' || path.startsWith('/launch/')
-                ? { title: 'Ishga tushirilgan yechimlar — Sollvara', description: 'Tekshiruvdan o‘tgan dalillar bilan ishga tushirilgan real yechimlarni ko‘ring.' }
+                ? { title: 'Ishga tushirilgan yechimlar — Zorvika', description: 'Tekshiruvdan o‘tgan dalillar bilan ishga tushirilgan real yechimlarni ko‘ring.' }
                 : path === '/u/' || path.startsWith('/u/')
-                  ? { title: 'Foydalanuvchi profili — Sollvara', description: 'Sollvara foydalanuvchisining ochiq profili, muammolari va ishga tushirilgan loyihalari.' }
-                  : { title: 'Sollvara — Muammodan imkoniyatgacha', description: 'Real muammolarni toping, AI bilan tahlil qiling, jamoa tuzing, yechimni sinang va isbotlangan natijani ishga tushiring.' }
+                  ? { title: 'Foydalanuvchi profili — Zorvika', description: 'Zorvika foydalanuvchisining ochiq profili, muammolari va ishga tushirilgan loyihalari.' }
+                  : { title: 'Zorvika — Muammodan imkoniyatgacha', description: 'Real muammolarni toping, AI bilan tahlil qiling, jamoa tuzing, yechimni sinang va isbotlangan natijani ishga tushiring.' }
     const noindex = ['/login', '/signup', '/forgot-password', '/reset-password', '/dashboard', '/chat', '/payments', '/profile', '/notifications', '/admin', '/admin-access', '/radar-new', '/projects-new'].some((p) => path === p || path.startsWith(`${p}/`))
     setDocumentSeo({ ...route, path, noindex })
   }, [location.pathname])
@@ -227,7 +227,7 @@ export function Layout() {
       <footer className="site-footer">
         <div className="container footer-inner">
           <div>
-            <strong>Sollvara</strong>
+            <strong>Zorvika</strong>
             <p className="muted">{t('brand.tagline')}</p>
           </div>
           <p className="muted small">{t('footer.safety')}</p>

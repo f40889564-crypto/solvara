@@ -36,7 +36,7 @@ export default function LaunchDetail() {
   useEffect(() => {
     if (!project) return
     setDocumentSeo({
-      title: `${project.title} — Sollvara Launch`,
+      title: `${project.title} — Zorvika Launch`,
       description: project.outcome || project.summary,
       path: `/launch/${id}`,
       jsonLd: {

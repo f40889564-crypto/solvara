@@ -55,7 +55,7 @@ export default function Landing() {
         <div className="container hero2-grid">
           <div className="hero2-copy">
             <p className="pill">{t('home.hero.eyebrow')}</p>
-            <h1>Sollvara — {t('brand.tagline')} <span className="sr-only">Real muammolar va yechimlar platformasi</span></h1>
+            <h1>Zorvika — {t('brand.tagline')} <span className="sr-only">Real muammolar va yechimlar platformasi</span></h1>
             <p className="hero2-sub">{t('home.hero.subtitle')}</p>
             <div className="row wrap">
               <Link to="/radar" className="btn btn-glow btn-lg">

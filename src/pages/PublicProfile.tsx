@@ -42,8 +42,8 @@ export default function PublicProfile() {
     if (!profile) return
     const name = profile.full_name || profile.username
     setDocumentSeo({
-      title: `${name} — Sollvara profili`,
-      description: profile.bio || `${name} foydalanuvchisining ochiq Sollvara profili.`,
+      title: `${name} — Zorvika profili`,
+      description: profile.bio || `${name} foydalanuvchisining ochiq Zorvika profili.`,
       path: `/u/${username}`,
       jsonLd: {
         '@context': 'https://schema.org',
