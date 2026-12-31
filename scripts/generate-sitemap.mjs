@@ -33,6 +33,10 @@ const staticUrls = [
   { loc: '/launch', lastmod: today, priority: '0.9', changefreq: 'daily' },
 ]
 
+function normalizeRows(rows) {
+  return Array.isArray(rows) ? rows : []
+}
+
 function xml(value) {
   return String(value)
     .replaceAll('&', '&amp;')
@@ -84,19 +88,19 @@ async function buildDynamicUrls() {
     fetchRows('profiles', 'select=username,created_at&username=not.is.null', 'profiles'),
   ])
 
-  for (const row of problems) {
+  for (const row of normalizeRows(problems)) {
     urls.push({ loc: `/radar/${row.id}`, lastmod: date(row.created_at), priority: '0.8', changefreq: 'weekly' })
   }
-  for (const row of projects) {
+  for (const row of normalizeRows(projects)) {
     urls.push({ loc: `/projects/${row.id}`, lastmod: date(row.created_at), priority: '0.8', changefreq: 'weekly' })
     if (row.status === 'launched') {
       urls.push({ loc: `/launch/${row.id}`, lastmod: date(row.created_at), priority: '0.9', changefreq: 'monthly' })
     }
   }
-  for (const row of organizations) {
+  for (const row of normalizeRows(organizations)) {
     urls.push({ loc: `/organizations/${row.id}`, lastmod: date(row.created_at), priority: '0.7', changefreq: 'weekly' })
   }
-  for (const row of profiles) {
+  for (const row of normalizeRows(profiles)) {
     urls.push({ loc: `/u/${encodeURIComponent(row.username)}`, lastmod: date(row.created_at), priority: '0.6', changefreq: 'monthly' })
   }
   return urls
@@ -111,6 +115,8 @@ try {
 }
 
 const allUrls = [...staticUrls, ...dynamicUrls]
+  .filter((url) => typeof url.loc === 'string' && url.loc.startsWith('/'))
+  .filter((url, index, rows) => rows.findIndex((row) => row.loc === url.loc) === index)
 const body = allUrls
   .map(
     (url) =>
