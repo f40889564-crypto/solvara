@@ -1,0 +1,17 @@
+# Eski domen -> yangi domen (faqat sollvara hostida ishlaydi, shuning uchun loop bo'lmaydi)
+# Google Search Console tasdiqlash fayli eski domenda qolishi kerak
+https://sollvara.netlify.app/google2dbac831f75a822b.html  /google2dbac831f75a822b.html  200!
+http://sollvara.netlify.app/*   https://zorvika.netlify.app/:splat  301!
+https://sollvara.netlify.app/*  https://zorvika.netlify.app/:splat  301!
+
+/sitemap.xml  /sitemap.xml  200
+/robots.txt   /robots.txt   200
+
+# Build paytida yaratilmagan dinamik sahifalar (React Router)
+/radar/*          /app.html  200
+/projects/*       /app.html  200
+/launch/*         /app.html  200
+/organizations/*  /app.html  200
+/u/*              /app.html  200
+
+/*  /404.html  404
